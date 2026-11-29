@@ -1,6 +1,6 @@
 # Contributing to Deep Heating
 
-Thanks for looking. [README.md](README.md) says what Deep Heating is for. This
+[README.md](README.md) says what Deep Heating is for. This
 page says how to work on the Gleam port in `packages/deep_heating`.
 
 ## Reporting a bug, or proposing a change
