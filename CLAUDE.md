@@ -1,199 +1,105 @@
-# CLAUDE.md
+# home-automation — working notes
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+home-automation is a repository of Home Assistant add-ons. Its one add-on,
+Deep Heating, combines thermostatic radiator valves (TRVs) with separate room
+temperature sensors to heat a home more efficiently, and serves a web
+interface for adjusting each room's target. This branch, `beta`, holds the
+Gleam port in `packages/deep_heating`.
 
-## Project Overview
+## What home-automation owns
 
-Deep Heating is a Home Assistant add-on that combines TRVs (Thermostatic Radiator Valves) with external temperature sensors for more efficient home heating. The web interface allows controlling target temperatures per room with scheduling.
+- The Deep Heating add-on: its Gleam source, its tests and its web interface.
+- The add-on's manifest, `packages/deep_heating/config.yaml`, and the
+  `repository.yaml` that lets Home Assistant install add-ons from this
+  repository.
+- The formats of the files the add-on reads: the home configuration that names
+  rooms, valves, sensors and schedules, and the room adjustments it saves.
+- The Docker image the flake builds, and the releases a push to `beta`
+  publishes.
+- The TypeScript version of Deep Heating on `main`.
 
-## Commands
+## What it does not own
+
+- **Home Assistant.** The platform, its API, its supervisor and its add-on
+  store belong to the Home Assistant project. Deep Heating reads entity states
+  and calls services through the API.
+- **The devices.** The valves, sensors and boiler, and the integrations that
+  expose them as entities, belong to their makers and to Home Assistant.
+- **The libraries.** Gleam, OTP, Lustre, Mist and the other dependencies in
+  `gleam.toml` belong to their projects, and a change to one is asked of it.
+- **A user's deployment.** Their home configuration, entity ids, schedules,
+  adjustments and installed add-on live with whoever runs Deep Heating.
+
+## Building and testing
+
+`CONTRIBUTING.md` covers the toolchain, the tests, running the server locally
+and what CI checks. Run these from `packages/deep_heating`:
 
 ```bash
-# Build and test (from packages/deep_heating/)
-gleam build            # Build the Gleam package
-gleam test             # Run all Gleam tests
-gleam format           # Format Gleam code
-
-# Docker image (via Nix)
-nix build .#dockerImage              # Build Docker image
+gleam build --warnings-as-errors   # the build the pre-commit hook runs
+gleam test                         # all tests
+gleam format                       # CI runs gleam format --check src test
+nix build .#dockerImage            # from the repository root
 ```
 
-## Running Locally
+These are the traps it does not cover.
 
-```bash
-cd packages/deep_heating
-gleam run              # Start the server
-```
+**Review a changed snapshot without the interactive reviewer.**
+`gleam run -m birdie` waits for a keypress on each snapshot. Read the new
+snapshot under `birdie_snapshots/` instead, and accept it with
+`gleam run -m birdie accept` once it is right.
 
-Environment variables:
-- `SUPERVISOR_URL` / `SUPERVISOR_TOKEN` - Home Assistant connection
-- `HOME_CONFIG_PATH` - path to room/TRV configuration
-- `LOG_LEVEL` - logging level (debug, info, warning, error)
-- `DRY_RUN` - set to `true` to enable dry-run mode (logs commands instead of sending to HA)
+**Changing a dependency changes a hash in `flake.nix`.** `gleamHexCache` is a
+fixed-output derivation over the hex packages that `manifest.toml` locks. After
+a dependency change, `nix build .#gleamHexCache` fails and reports the new
+hash, which replaces `outputHash`.
 
-## Architecture (packages/deep_heating)
+**`nix flake check` only checks formatting.** Building the package under Nix
+needs the network for its dependencies, so the flake's check stops at
+`gleam format --check`. CI runs the build and the tests outside Nix.
 
-The Gleam implementation follows a **Ports and Adapters** (Hexagonal) architecture with an OTP actor model.
+## PR policy
 
-### Architectural Philosophy
+Changes reach `beta` through a pull request, squash-merged, so the title
+becomes the commit subject and the body the commit message. Give the title a
+conventional-commit form. Say what changed in the subject and why in the body,
+in a sentence or two.
 
-**Ports** = Message types and Subjects expressed in domain language
-- Message types describe domain concepts (e.g., `RoomStateChanged`, `HouseModeChanged`, `AdjustmentChanged`)
-- Subjects (`Subject(Message)`) provide the interface contracts between components
+## Where things are
 
-**Adapters** = Actors that receive and act upon those messages
-- Actors implement the behaviour behind the ports
-- Infrastructure concerns (HTTP, WebSocket, file I/O, HA API) live in adapters
-- Domain logic should be testable without infrastructure
+`packages/deep_heating/src/deep_heating/` is organised into vertical slices:
 
-### Directory Structure (Vertical Slices)
+- `rooms/` holds the room, TRV and decision actors, and per-room supervision.
+- `home_assistant/` polls the Home Assistant API and sends it commands.
+- `house_mode/` tracks whether the house is awake or asleep.
+- `heating/` turns room demand into boiler commands.
+- `state/` gathers state for the web interface, and `ui/` draws it with Lustre.
+- `config/` and `scheduling/` parse the home configuration and its schedules.
+- The root holds the supervisor, the server, the event router and the shared
+  types.
 
-The codebase is organized into vertical slices grouped by capability. Slices don't import each other's actors, only each other's types. The supervisor does the wiring via Subject injection.
+`test/` mirrors `src/`, and `test/e2e/` runs the whole application against a
+fake Home Assistant server. `flake.nix` gives the dev shell, the Docker image
+and the format check.
 
-```
-packages/deep_heating/src/deep_heating/
-├── rooms/                    # Room management slice
-│   ├── room_actor.gleam      # Domain: aggregates room state
-│   ├── room_decision_actor.gleam # Domain: computes TRV setpoints
-│   ├── trv_actor.gleam       # Domain: holds TRV state
-│   ├── trv_command_adapter_actor.gleam # Adapter: domain TrvCommand → HA
-│   ├── rooms_supervisor.gleam # Per-room supervision factory
-│   └── room_adjustments.gleam # Room temp adjustment persistence
-│
-├── home_assistant/           # HA integration slice (infrastructure)
-│   ├── client.gleam          # HTTP client for HA API
-│   ├── ha_poller_actor.gleam # Polls HA API for state
-│   └── ha_command_actor.gleam # Sends commands to HA API
-│
-├── house_mode/               # House mode slice
-│   └── house_mode_actor.gleam # Manages house-wide mode (Auto/Sleeping)
-│
-├── heating/                  # Heating control slice
-│   ├── heating_control_actor.gleam # Domain: controls main boiler based on room demand
-│   ├── boiler_command_adapter_actor.gleam # Adapter: domain BoilerCommand → HA
-│   └── heating_control_adapter_actor.gleam # Adapter: receives HeatingControl commands
-│
-├── state/                    # UI state slice
-│   └── state_aggregator_actor.gleam # Broadcasts state to UI clients
-│
-├── config/                   # Configuration slice
-│   └── home_config.gleam     # Parses room/TRV configuration
-│
-├── scheduling/               # Scheduling slice
-│   └── schedule.gleam        # Schedule types and logic
-│
-├── ui/                       # Lustre UI components
-│   ├── app.gleam, view.gleam, update.gleam, model.gleam, msg.gleam
-│   └── components/           # Room cards, controls, badges
-│
-# Root level (orchestration & shared types):
-├── event_router_actor.gleam  # Routes HA events to correct handlers
-├── supervisor.gleam          # OTP supervision tree
-├── server.gleam              # WebSocket server infrastructure
-├── mode.gleam                # Shared: HouseMode, RoomMode, HvacMode
-├── state.gleam               # Shared: RoomState, DeepHeatingState
-├── temperature.gleam         # Shared: Temperature type
-└── entity_id.gleam           # Shared: ClimateEntityId, SensorEntityId
-```
+`docs/design.md` is the spec, and a starting point rather than gospel. Where
+the code disagrees with it, the code is right and the document is the one to
+fix. `docs/plans/` holds implementation plans written against it.
 
-### Slice Boundaries
+## Rules this project was designed under
 
-| Slice | Actors | Responsibility |
-|-------|--------|----------------|
-| **rooms/** | `room_actor`, `room_decision_actor`, `trv_actor`, `trv_command_adapter_actor` | Room temperature management, TRV control |
-| **home_assistant/** | `ha_poller_actor`, `ha_command_actor` | HA API integration (infrastructure) |
-| **house_mode/** | `house_mode_actor` | House-wide mode management |
-| **heating/** | `heating_control_actor`, `boiler_command_adapter_actor`, `heating_control_adapter_actor` | Main boiler control |
-| **state/** | `state_aggregator_actor` | UI state broadcasting |
-| **config/** | - | Configuration parsing |
-| **scheduling/** | - | Schedule types and evaluation |
+**Ports and adapters.** Domain actors speak in domain message types. Adapters
+translate those to and from Home Assistant, and infrastructure lives only in
+adapters.
 
-**Shared types** (root level): `mode.gleam`, `state.gleam`, `temperature.gleam`, `entity_id.gleam` - used across multiple slices.
+**Slices share types, never actors.** A slice imports another slice's types
+and never its actors. The supervisor wires slices together by injecting
+Subjects and names.
 
-### Message Flow
+**Domain logic runs without infrastructure.** Time, timers and dependencies
+are injected, so a domain actor's test needs no HTTP and no real clock.
 
-```
-Home Assistant API
-        ↓
-   HaPollerActor (infrastructure)
-        ↓
-   PollerEvent
-        ↓
-   EventRouterActor
-        ├→ TrvActor → RoomActor → RoomDecisionActor → TrvCommandAdapterActor → HaCommandActor → HA API
-        ├→ HeatingControlActor → BoilerCommandAdapterActor → HaCommandActor → HA API
-        └→ HouseModeActor → broadcasts to RoomActors
-```
-
-### Domain vs Infrastructure Examples
-
-**Domain Actor** (`room_decision_actor.gleam`):
-```gleam
-/// Pure domain function - no infrastructure dependencies
-fn compute_desired_trv_target(
-  room_target: Temperature,
-  room_temp: Option(Temperature),
-  trv_temp: Option(Temperature),
-) -> Temperature {
-  // Offset compensation: trvTarget = roomTarget + trvTemp - roomTemp
-  // Clamped to safe bounds (7-32°C)
-}
-```
-
-**Infrastructure Adapter** (`ha_command_actor.gleam`):
-```gleam
-/// Sends HTTP requests to Home Assistant
-/// Debounces commands (5s) to avoid API flooding
-/// Has skip_http flag for testing
-```
-
-### Development Guidelines
-
-When adding new features to the Gleam codebase:
-
-1. **Respect slice boundaries**
-   - Slices don't import each other's actors, only types
-   - Add new actors to the appropriate existing slice
-   - Create a new slice only for genuinely new capabilities
-
-2. **Shared types live at root level**
-   - Types used by multiple slices go in `mode.gleam`, `state.gleam`, etc.
-   - Slice-specific types stay within the slice
-
-3. **Message types live with their actors** (acceptable compromise)
-   - Each actor defines its own `Message` type
-   - Cross-actor communication uses explicit `Subject(OtherActor.Message)`
-
-4. **Domain actors should be testable without infrastructure**
-   - Inject time providers (`GetDateTime` function type)
-   - Inject Subjects for dependencies rather than hardcoding
-   - Use `skip_http` flags or similar for infrastructure actors
-
-5. **Infrastructure adapters isolate external systems**
-   - The `home_assistant/` slice handles all HA API concerns
-   - Should be swappable without changing domain logic
-   - Use testability hooks (spy subjects, skip flags)
-
-6. **Pure functions for complex domain logic**
-   - Extract into standalone functions (e.g., `compute_target_temperature`)
-   - Can be tested independently of actors
-
-7. **Subject ownership and OTP patterns**
-   - See `docs/gleam-actor-architecture.md` for critical patterns around Subject ownership, `actor.named()`, and adapter actors
-   - TL;DR: A Subject can only be received by the process that created it
-
-## Testing
-
-- Use `gleam test` from within `packages/deep_heating/`
-- Tests use gleeunit framework
-
-## Tooling
-
-- **Nix**: Provides Gleam toolchain via `nix develop`
-- **Pre-commit**: Hooks for code quality
-
-## Branch Info
-
-- **`beta`** — the primary development and deployment branch for the Gleam port. Pushes here trigger CI (build/test/format) and release workflows (multi-arch Docker image push to GHCR/DockerHub). Version is read from `packages/deep_heating/config.yaml`.
-- **`main`** — the stable TypeScript version. Protected; changes via PR only.
-- The beta add-on is installed on HA via repository URL: `https://github.com/GraemeF/home-automation#beta`
+**Find an actor by its name, not a stored Subject.** A restarted actor has a
+new Subject, so an actor that another may need after a restart registers a
+name, and its callers look it up at each send. A Subject can only be received
+by the process that created it. `docs/design.md` gives the patterns.

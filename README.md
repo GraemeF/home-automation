@@ -16,6 +16,8 @@ Built with [Gleam](https://gleam.run/) on the BEAM (Erlang runtime) using an act
 
 ## Development
 
+[CONTRIBUTING.md](CONTRIBUTING.md) covers building, running and testing in full.
+
 ### Prerequisites
 
 This project uses [Nix](https://nixos.org/) for reproducible development environments:

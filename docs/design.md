@@ -1,17 +1,126 @@
-# Deep Heating: Gleam Actor Architecture
+# Deep Heating: design
 
-This document describes the actor-based architecture of Deep Heating, a Gleam application running on the BEAM (Erlang runtime). The architecture follows a **Ports and Adapters** (Hexagonal) pattern with OTP supervision for fault tolerance.
+This document describes the design of Deep Heating as built in `packages/deep_heating`, a Gleam application running on the BEAM (Erlang runtime). The architecture follows a **Ports and Adapters** (Hexagonal) pattern, built from OTP actors with supervision for fault tolerance.
+
+It is a starting point rather than gospel. Where the code and this document disagree, the code is right and this document is the one to fix.
+
+## What Deep Heating does
+
+A thermostatic radiator valve (TRV) measures the temperature beside the radiator, which is warmer than the room. Deep Heating reads a separate temperature sensor in each room, and sets each TRV's target so that the room, not the valve, reaches the scheduled temperature. It also switches the boiler on while any room needs heat, and drops every room to a minimum while the house is asleep.
+
+Home Assistant supplies the readings and carries out the commands. Deep Heating runs as a Home Assistant add-on, and serves a web interface for adjusting each room's target.
+
+## Ports and Adapters
+
+**Ports** are message types and Subjects expressed in domain language.
+
+- Message types describe domain concepts, such as `RoomStateChanged`, `HouseModeChanged` and `AdjustmentChanged`.
+- Subjects (`Subject(Message)`) are the interface contracts between components.
+
+**Adapters** are actors that receive and act upon those messages.
+
+- Actors implement the behaviour behind the ports.
+- Infrastructure concerns, such as HTTP, WebSocket, file I/O and the Home Assistant API, live in adapters.
+- Domain logic is testable without infrastructure.
+
+## Vertical Slices
+
+The code is organised into vertical slices grouped by capability. Slices don't import each other's actors, only each other's types. The supervisor does the wiring by injecting Subjects and names.
+
+```
+packages/deep_heating/src/deep_heating/
+├── rooms/                    # Room management slice
+│   ├── room_actor.gleam      # Domain: aggregates room state
+│   ├── room_decision_actor.gleam # Domain: computes TRV setpoints
+│   ├── trv_actor.gleam       # Domain: holds TRV state
+│   ├── trv_command_adapter_actor.gleam # Adapter: domain TrvCommand → HA
+│   ├── rooms_supervisor.gleam # Per-room supervision factory
+│   └── room_adjustments.gleam # Room temperature adjustment persistence
+│
+├── home_assistant/           # HA integration slice (infrastructure)
+│   ├── client.gleam          # HTTP client for the HA API
+│   ├── ha_poller_actor.gleam # Polls the HA API for state
+│   ├── ha_command_actor.gleam # Sends commands to the HA API
+│   └── logging_command_actor.gleam # Dry run: logs commands instead of sending them
+│
+├── house_mode/               # House mode slice
+│   └── house_mode_actor.gleam # Manages house-wide mode (Auto/Sleeping)
+│
+├── heating/                  # Heating control slice
+│   ├── heating_control_actor.gleam # Domain: controls the boiler from room demand
+│   ├── boiler_command_adapter_actor.gleam # Adapter: domain BoilerCommand → HA
+│   └── heating_control_adapter_actor.gleam # Adapter: forwards room updates to HeatingControlActor
+│
+├── state/                    # UI state slice
+│   └── state_aggregator_actor.gleam # Broadcasts state to UI clients
+│
+├── config/                   # Configuration slice
+│   └── home_config.gleam     # Parses room/TRV configuration
+│
+├── scheduling/               # Scheduling slice
+│   └── schedule.gleam        # Schedule types and logic
+│
+├── ui/                       # Lustre UI components
+│   ├── app.gleam, view.gleam, update.gleam, model.gleam, msg.gleam
+│   ├── icons.gleam, room_sort.gleam
+│   └── components/           # Room cards, controls, badges, connection overlay
+│
+# Root level (orchestration and shared types):
+├── event_router_actor.gleam  # Routes HA events to the correct handlers
+├── supervisor.gleam          # OTP supervision tree
+├── server.gleam              # HTTP and WebSocket server
+├── log.gleam                 # Logging, levelled by LOG_LEVEL
+├── timer.gleam               # Injectable send_after, real and spy
+├── mode.gleam                # Shared: HouseMode, RoomMode, HvacMode
+├── state.gleam               # Shared: RoomState, DeepHeatingState
+├── temperature.gleam         # Shared: Temperature type
+└── entity_id.gleam           # Shared: ClimateEntityId, SensorEntityId
+```
+
+`src/deep_heating.gleam` is the entry point. It builds the configuration from the environment, starts the supervision tree, starts polling and then starts the server.
+
+### Slice Boundaries
+
+| Slice | Actors | Responsibility |
+|-------|--------|----------------|
+| **rooms/** | `room_actor`, `room_decision_actor`, `trv_actor`, `trv_command_adapter_actor` | Room temperature management, TRV control |
+| **home_assistant/** | `ha_poller_actor`, `ha_command_actor`, `logging_command_actor` | HA API integration (infrastructure) |
+| **house_mode/** | `house_mode_actor` | House-wide mode management |
+| **heating/** | `heating_control_actor`, `boiler_command_adapter_actor`, `heating_control_adapter_actor` | Boiler control |
+| **state/** | `state_aggregator_actor` | UI state broadcasting |
+| **config/** | - | Configuration parsing |
+| **scheduling/** | - | Schedule types and evaluation |
+
+**Shared types** live at the root: `mode.gleam`, `state.gleam`, `temperature.gleam` and `entity_id.gleam` are used across several slices.
+
+## Message Flow
+
+```
+Home Assistant API
+        ↓
+   HaPollerActor (infrastructure)
+        ↓
+   PollerEvent
+        ↓
+   EventRouterActor
+        ├→ TrvActor → RoomActor → RoomDecisionActor → TrvCommandAdapterActor → HaCommandActor → HA API
+        ├→ HeatingControlActor → BoilerCommandAdapterActor → HaCommandActor → HA API
+        └→ HouseModeActor → broadcasts to RoomActors
+```
+
+With `DRY_RUN=true`, `LoggingCommandActor` takes the place of `HaCommandActor`. It logs each command it would send, and sends nothing.
 
 ## Supervision Tree
 
 ```
 DeepHeatingSupervisor
-├── HaPollerActor            (polls HA API every 5s)
+├── HaPollerActor            (polls HA API, every 10s by default)
 ├── HaCommandActor           (sends setTemperature/setHvacMode, debounced)
 ├── EventRouterActor         (routes HA events to correct actors)
 ├── HouseModeActor           (tracks Auto/Sleeping mode)
 ├── HeatingControlActor      (aggregates room demand, controls boiler)
 ├── BoilerCommandAdapterActor (domain → HA for boiler commands)
+├── HeatingControlAdapterActor (forwards room updates to HeatingControlActor)
 ├── StateAggregatorActor     (collects snapshots for UI)
 │
 └── RoomsSupervisor
@@ -242,7 +351,7 @@ fn compute_desired_trv_target(
 User presses "Goodnight" button in Home Assistant
     │
     ▼
-HaPollerActor detects input_boolean.goodnight state change
+HaPollerActor detects a press of the sleep switch named by sleepSwitchId
     │
     ▼
 HaPollerActor emits PollerEvent.SleepButtonPressed
@@ -288,7 +397,8 @@ The architecture cleanly separates domain logic from infrastructure:
 
 ### Infrastructure Layer
 - `HaPollerActor`: Polls HA REST API, parses responses
-- `HaCommandActor`: Sends commands to HA REST API with debouncing
+- `HaCommandActor`: Sends commands to HA REST API, debounced by 5s to avoid flooding the API, with a `skip_http` flag for tests
+- `LoggingCommandActor`: Stands in for `HaCommandActor` in dry-run mode and logs commands without debouncing
 - `EventRouterActor`: Routes poller events to correct actors via registries
 
 ### Adapter Actors
@@ -299,6 +409,37 @@ This separation means:
 - Domain actors are testable without HTTP
 - Infrastructure can be swapped (e.g., different HA API versions)
 - Adapters handle the impedance mismatch
+
+## Rules for Changing the Code
+
+1. **Respect slice boundaries.**
+   - Slices don't import each other's actors, only their types.
+   - Add a new actor to the slice it belongs to.
+   - Create a new slice only for a genuinely new capability.
+
+2. **Shared types live at the root.**
+   - Types used by several slices go in `mode.gleam`, `state.gleam` and their neighbours.
+   - Types used by one slice stay inside it.
+
+3. **Message types live with their actors.** This is an accepted compromise.
+   - Each actor defines its own `Message` type.
+   - Cross-actor communication uses an explicit `Subject(OtherActor.Message)`.
+
+4. **Domain actors are testable without infrastructure.**
+   - Inject time providers, such as the `GetDateTime` function type, and timers through `timer.gleam`.
+   - Inject Subjects and names for dependencies rather than hardcoding them.
+   - Give infrastructure actors a testability hook, such as `skip_http`.
+
+5. **Infrastructure adapters isolate external systems.**
+   - The `home_assistant/` slice handles every HA API concern.
+   - It should be swappable without changing domain logic.
+   - Test it through spy subjects and skip flags.
+
+6. **Complex domain logic is a pure function.**
+   - Extract it into a standalone function, such as `compute_target_temperature`.
+   - Test that function on its own, apart from any actor.
+
+7. **Follow the OTP patterns below.** A Subject can only be received by the process that created it.
 
 ## Gleam OTP Patterns and Gotchas
 
