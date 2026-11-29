@@ -23,7 +23,8 @@ $ bun install
 ```
 
 The install also sets up a Husky pre-commit hook that runs Prettier over the
-files you stage. `turbo` is not on your `PATH`, so run it as `bunx turbo`, or
+files you stage. The hook runs `bunx`, so commit from inside the dev shell.
+`turbo` is not on your `PATH`, so run it as `bunx turbo`, or
 through the root `package.json` scripts.
 
 ## Building and testing
