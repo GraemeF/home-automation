@@ -12,4 +12,4 @@ gleam run    # Run the project
 
 ## Architecture
 
-See `/docs/gleam-actor-architecture.md` for the supervision tree and actor design.
+See [`docs/design.md`](../../docs/design.md) for the supervision tree and actor design.
