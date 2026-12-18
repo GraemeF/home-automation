@@ -783,9 +783,9 @@
     url = "https://registry.npmjs.org/@testing-library/svelte/-/svelte-5.3.1.tgz";
     hash = "sha512-8Ez7ZOqW5geRf9PF5rkuopODe5RGy3I9XR+kc7zHh26gBiktLaxTfKmhlGaSHYUOTQE7wFsLMN9xCJVCszw47w==";
   };
-  "@tsconfig/svelte@5.0.6" = fetchurl {
-    url = "https://registry.npmjs.org/@tsconfig/svelte/-/svelte-5.0.6.tgz";
-    hash = "sha512-yGxYL0I9eETH1/DR9qVJey4DAsCdeau4a9wYPKuXfEhm8lFO8wg+LLYJjIpAm6Fw7HSlhepPhYPDop75485yWQ==";
+  "@tsconfig/svelte@5.0.9" = fetchurl {
+    url = "https://registry.npmjs.org/@tsconfig/svelte/-/svelte-5.0.9.tgz";
+    hash = "sha512-gbtbqsEFq9gFzGmgJMIB3+leXVmkUttoFjzeHsbqN6qFKst40fvxnN9+3Ajdl8VlIGwPevs9LNJ8YUhQgchqaw==";
   };
   "@tybys/wasm-util@0.10.1" = fetchurl {
     url = "https://registry.npmjs.org/@tybys/wasm-util/-/wasm-util-0.10.1.tgz";
