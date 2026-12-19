@@ -2064,9 +2064,9 @@
     url = "https://registry.npmjs.org/svelte-material-icons/-/svelte-material-icons-3.0.5.tgz";
     hash = "sha512-UbhAa+Btd5y6e6DMljVccP+cbJ8lvesltMippiCOvfIUtYe2TsQqM+P6osfrVsZHV47b1tY6AmqCuSpMKnwMOQ==";
   };
-  "svelte-preprocess@6.0.3" = fetchurl {
-    url = "https://registry.npmjs.org/svelte-preprocess/-/svelte-preprocess-6.0.3.tgz";
-    hash = "sha512-PLG2k05qHdhmRG7zR/dyo5qKvakhm8IJ+hD2eFRQmMLHp7X3eJnjeupUtvuRpbNiF31RjVw45W+abDwHEmP5OA==";
+  "svelte-preprocess@6.0.6" = fetchurl {
+    url = "https://registry.npmjs.org/svelte-preprocess/-/svelte-preprocess-6.0.6.tgz";
+    hash = "sha512-LPHkzQFTATAgUG954hJmNYrfG1Yt6jV8pR4QAx1fCK2ATZKbedopInM4htHw/Aow+x37spXSAKSKRWubVBGvtQ==";
   };
   "svelte@5.46.1" = fetchurl {
     url = "https://registry.npmjs.org/svelte/-/svelte-5.46.1.tgz";
