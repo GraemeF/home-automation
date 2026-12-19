@@ -2204,9 +2204,9 @@
     url = "https://registry.npmjs.org/vite-plugin-checker/-/vite-plugin-checker-0.12.0.tgz";
     hash = "sha512-CmdZdDOGss7kdQwv73UyVgLPv0FVYe5czAgnmRX2oKljgEvSrODGuClaV3PDR2+3ou7N/OKGauDDBjy2MB07Rg==";
   };
-  "vite@7.3.0" = fetchurl {
-    url = "https://registry.npmjs.org/vite/-/vite-7.3.0.tgz";
-    hash = "sha512-dZwN5L1VlUBewiP6H9s2+B3e3Jg96D0vzN+Ry73sOefebhYr9f94wwkMNN/9ouoU8pV1BqA1d1zGk8928cx0rg==";
+  "vite@7.3.8" = fetchurl {
+    url = "https://registry.npmjs.org/vite/-/vite-7.3.8.tgz";
+    hash = "sha512-3tTi78MAKhVk9h+YZVXMQ8POmneJuE97QUPAWtJghHzhH7BAyiqQOC2KZh1DWOsu/USB2cRXhznPByaabvYXfw==";
   };
   "vitefu@1.1.1" = fetchurl {
     url = "https://registry.npmjs.org/vitefu/-/vitefu-1.1.1.tgz";
