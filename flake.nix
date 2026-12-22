@@ -96,6 +96,9 @@
           bunDepsWeb = fetchBunDeps {
             bunNix = ./bun-deep-heating.nix;
             patchShebangs = true;
+            # Vite must run on Node. SvelteKit builds in worker threads, and Bun 1.3
+            # exits with success when the first one finishes, leaving no output
+            useFakeNode = false;
           };
 
           # Server build uses production deps only - no shebangs to patch

@@ -4,13 +4,8 @@ import tailwindcss from '@tailwindcss/vite';
 import preprocess from 'svelte-preprocess';
 import checker from 'vite-plugin-checker';
 
-// vite-plugin-checker spawns a worker that can hang in Nix sandbox during builds
-// Only enable it in dev mode where it's actually useful
-const checkerPlugin =
-  process.env.NODE_ENV !== 'production' ? checker({ typescript: true }) : null;
-
-/** @type {import('vite').UserConfig} */
-const config = {
+/** @type {import('vite').UserConfigFnObject} */
+const config = ({ command }) => ({
   plugins: [
     tailwindcss(),
     sveltekit({
@@ -21,10 +16,11 @@ const config = {
       }),
       adapter: adapter({ out: '../../dist/packages/deep-heating-web' }),
     }),
-    checkerPlugin,
-  ].filter(Boolean),
+    // vite-plugin-checker cannot load in the workers SvelteKit starts during a build
+    command === 'serve' && checker({ typescript: true }),
+  ],
   ssr: process.env.NODE_ENV === 'production' ? {} : undefined,
   server: { fs: { strict: process.env.NODE_ENV === 'production' } },
-};
+});
 
 export default config;
