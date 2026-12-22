@@ -24,10 +24,12 @@ temperatures.
   sensors to read the scheduled target temperature in each room.
 - Radiators will turn on before the scheduled time if necessary, to get the room
   up to temperature by the time your schedule kicks in. (This is rather crude at
-  the moment, but works for me).
-- One of your buttons can be used to switch the heating off at night. Your
-  heating won't turn on again until needed, but never before 7am (because my
-  heating is noisy).
+  the moment.)
+- One of your buttons can turn the heating down for the night. Press it after
+  9pm and the target drops to 15°C in every room that isn't switched off. An
+  earlier press does nothing. The same happens from midnight even if you didn't
+  press the button. From 3am, rooms follow their schedules again, so radiators
+  may come on after that to warm a room up in time.
 
 ## TRV Mode Behaviour
 

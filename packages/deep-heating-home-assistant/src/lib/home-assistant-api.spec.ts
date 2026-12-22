@@ -83,7 +83,7 @@ const exampleStates = [
       min_temp: 5,
       max_temp: 32,
       preset_modes: ['boost', 'none'],
-      current_temperature: 20.5,
+      current_temperature: 17.5,
       temperature: 7.0,
       hvac_action: 'idle',
       preset_mode: 'none',
@@ -106,8 +106,8 @@ const exampleStates = [
       min_temp: 5.0,
       max_temp: 40.0,
       target_temp_step: 1.0,
-      current_temperature: 19.0,
-      temperature: 8.0,
+      current_temperature: 14.0,
+      temperature: 11.0,
       friendly_name: 'Electric heater',
       supported_features: 1,
     },
@@ -166,7 +166,7 @@ const exampleStates = [
       min_temp: 5,
       max_temp: 32,
       preset_modes: ['boost', 'none'],
-      current_temperature: 20.5,
+      current_temperature: 18.5,
       temperature: 7.0,
       hvac_action: 'idle',
       preset_mode: 'none',
@@ -183,7 +183,7 @@ const exampleStates = [
   },
   {
     entity_id: 'sensor.study_temperature',
-    state: '21.2',
+    state: '18.7',
     attributes: {
       state_class: 'measurement',
       temperature_valid: true,
@@ -201,7 +201,7 @@ const exampleStates = [
   },
   {
     entity_id: 'sensor.outdoor_temperature',
-    state: '16.0',
+    state: '9.0',
     attributes: {
       state_class: 'measurement',
       min_entity_id: 'sensor.north_wall_temperature',

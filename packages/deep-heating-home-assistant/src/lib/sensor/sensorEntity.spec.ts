@@ -4,7 +4,7 @@ import { TemperatureSensorEntity } from '@home-automation/deep-heating-types';
 
 const exampleSensorEntity = {
   entity_id: 'sensor.spare_room_temperature',
-  state: '21.1',
+  state: '17.4',
   attributes: {
     state_class: 'measurement',
     unit_of_measurement: '°C',
@@ -29,7 +29,7 @@ describe('sensor', () => {
         Effect.map((result) => {
           expect(result).toStrictEqual({
             entity_id: 'sensor.spare_room_temperature',
-            state: 21.1,
+            state: 17.4,
             attributes: {
               device_class: 'temperature',
               friendly_name: 'Spare Room Temperature',

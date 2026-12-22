@@ -10,7 +10,7 @@ const exampleClimateEntity = {
     min_temp: 5,
     max_temp: 32,
     preset_modes: ['boost', 'none'],
-    current_temperature: 21.9,
+    current_temperature: 18.3,
     temperature: 7.0,
     hvac_action: 'idle',
     preset_mode: 'none',
