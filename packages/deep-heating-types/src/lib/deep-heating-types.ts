@@ -37,45 +37,38 @@ const RoomDefinition = Schema.Struct({
 });
 export type RoomDefinition = typeof RoomDefinition.Type;
 
-const RoomClimateEntities = Schema.Struct({
-  roomName: Schema.String,
-  climateEntityIds: Schema.Array(ClimateEntityId),
-});
-export type RoomClimateEntities = typeof RoomClimateEntities.Type;
+export interface RoomClimateEntities {
+  readonly roomName: string;
+  readonly climateEntityIds: ReadonlyArray<ClimateEntityId>;
+}
 
-const ClimateEntityStatus = Schema.Struct({
-  climateEntityId: ClimateEntityId,
-  isHeating: Schema.Boolean,
-});
-export type ClimateEntityStatus = typeof ClimateEntityStatus.Type;
+export interface ClimateEntityStatus {
+  readonly climateEntityId: ClimateEntityId;
+  readonly isHeating: boolean;
+}
 
-const HeatingStatus = Schema.Struct({
-  heatingId: ClimateEntityId,
-  isHeating: Schema.Boolean,
-  source: Schema.String,
-});
-export type HeatingStatus = typeof HeatingStatus.Type;
+export interface HeatingStatus {
+  readonly heatingId: ClimateEntityId;
+  readonly isHeating: boolean;
+  readonly source: string;
+}
 
-const HeatingScheduleEntry = Schema.Struct({
-  start: Schema.Date,
-  targetTemperature: Temperature,
-});
-export type HeatingScheduleEntry = typeof HeatingScheduleEntry.Type;
+export interface HeatingScheduleEntry {
+  readonly start: Date;
+  readonly targetTemperature: Temperature;
+}
 
-const HeatingSchedule = Schema.Array(HeatingScheduleEntry);
-export type HeatingSchedule = typeof HeatingSchedule.Type;
+export type HeatingSchedule = ReadonlyArray<HeatingScheduleEntry>;
 
-const RoomSchedule = Schema.Struct({
-  roomName: Schema.String,
-  schedule: HeatingSchedule,
-});
-export type RoomSchedule = typeof RoomSchedule.Type;
+export interface RoomSchedule {
+  readonly roomName: string;
+  readonly schedule: HeatingSchedule;
+}
 
-const RoomTargetTemperature = Schema.Struct({
-  roomName: Schema.String,
-  targetTemperature: Temperature,
-});
-export type RoomTargetTemperature = typeof RoomTargetTemperature.Type;
+export interface RoomTargetTemperature {
+  readonly roomName: string;
+  readonly targetTemperature: Temperature;
+}
 
 export const TrvMode = Schema.Struct({
   climateEntityId: ClimateEntityId,
@@ -91,23 +84,20 @@ export const ClimateAction = Schema.Struct({
 });
 export type ClimateAction = typeof ClimateAction.Type;
 
-const RoomTrvModes = Schema.Struct({
-  roomName: Schema.String,
-  trvModes: Schema.Array(TrvMode),
-});
-export type RoomTrvModes = typeof RoomTrvModes.Type;
+export interface RoomTrvModes {
+  readonly roomName: string;
+  readonly trvModes: ReadonlyArray<TrvMode>;
+}
 
-const RoomTrvStatuses = Schema.Struct({
-  roomName: Schema.String,
-  trvStatuses: Schema.Array(ClimateEntityStatus),
-});
-export type RoomTrvStatuses = typeof RoomTrvStatuses.Type;
+export interface RoomTrvStatuses {
+  readonly roomName: string;
+  readonly trvStatuses: ReadonlyArray<ClimateEntityStatus>;
+}
 
-const RoomStatus = Schema.Struct({
-  roomName: Schema.String,
-  isHeating: Schema.Boolean,
-});
-export type RoomStatus = typeof RoomStatus.Type;
+export interface RoomStatus {
+  readonly roomName: string;
+  readonly isHeating: boolean;
+}
 
 export const HouseModeValue = Schema.Literal('Auto', 'Sleeping');
 export type HouseModeValue = typeof HouseModeValue.Type;
@@ -115,17 +105,15 @@ export type HouseModeValue = typeof HouseModeValue.Type;
 export const RoomModeValue = Schema.Literal('Off', 'Auto', 'Sleeping');
 export type RoomModeValue = typeof RoomModeValue.Type;
 
-const RoomMode = Schema.Struct({
-  roomName: Schema.String,
-  mode: RoomModeValue,
-});
-export type RoomMode = typeof RoomMode.Type;
+export interface RoomMode {
+  readonly roomName: string;
+  readonly mode: RoomModeValue;
+}
 
-const RoomTrvTemperatures = Schema.Struct({
-  roomName: Schema.String,
-  trvTemperatures: Schema.Array(ClimateTemperatureReading),
-});
-export type RoomTrvTemperatures = typeof RoomTrvTemperatures.Type;
+export interface RoomTrvTemperatures {
+  readonly roomName: string;
+  readonly trvTemperatures: ReadonlyArray<ClimateTemperatureReading>;
+}
 
 const RadiatorState = Schema.Struct({
   isHeating: Schema.Option(Schema.Boolean),
@@ -152,11 +140,10 @@ export interface RoomTemperature {
   readonly temperatureReading: TemperatureReading;
 }
 
-const RoomSensors = Schema.Struct({
-  roomName: Schema.String,
-  temperatureSensorIds: Schema.Array(SensorEntityId),
-});
-export type RoomSensors = typeof RoomSensors.Type;
+export interface RoomSensors {
+  readonly roomName: string;
+  readonly temperatureSensorIds: ReadonlyArray<SensorEntityId>;
+}
 
 export const RoomDecisionPoint = Schema.Struct({
   roomName: Schema.String,
