@@ -43,21 +43,21 @@ describe('Weekly schedule', () => {
     });
   });
 
-  describe('Living Room schedule on Thursday evening', () => {
-    const livingRoomSchedule = decodeWeekSchedule({
-      monday: { '06:30': 19, '18:00': 20, '22:30': 16 },
-      tuesday: { '06:30': 19, '18:00': 20, '22:30': 16 },
-      wednesday: { '06:30': 19, '18:00': 20, '22:30': 16 },
-      thursday: { '06:30': 19, '18:00': 20, '22:30': 16 },
-      friday: { '06:30': 19, '18:00': 20, '22:30': 16 },
-      saturday: { '08:00': 18, '11:00': 20, '18:00': 20, '22:30': 16 },
-      sunday: { '08:00': 18, '11:00': 20, '18:00': 20, '22:30': 16 },
+  describe('Playroom schedule on Thursday evening', () => {
+    const playroomSchedule = decodeWeekSchedule({
+      monday: { '06:50': 18, '08:40': 16, '18:00': 20, '21:45': 15 },
+      tuesday: { '06:50': 18, '08:40': 16, '18:00': 20, '21:45': 15 },
+      wednesday: { '06:50': 18, '08:40': 16, '18:00': 20, '21:45': 15 },
+      thursday: { '06:50': 18, '08:40': 16, '18:00': 20, '21:45': 15 },
+      friday: { '06:50': 18, '08:40': 16, '18:00': 20, '21:45': 15 },
+      saturday: { '09:15': 19, '12:30': 21, '21:45': 15 },
+      sunday: { '09:15': 19, '21:45': 15 },
     });
 
     it('at 18:13 should have current target of 20 (active since 18:00)', () => {
       // Thursday 4th December 2025 at 18:13
       const slots = toHeatingSchedule(
-        livingRoomSchedule,
+        playroomSchedule,
         DateTime.local(2025, 12, 4, 18, 13),
       );
 

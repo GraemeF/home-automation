@@ -12,12 +12,12 @@ import {
 import { TrvDecisionPoint } from './trvDecisionPoints';
 
 describe('getTrvDesiredTargetTemperatures', () => {
-  const loungeId = pipe(
-    'climate.lounge_trv',
+  const windowTrvId = pipe(
+    'climate.playroom_window_trv',
     Schema.decodeUnknownSync(ClimateEntityId),
   );
-  const kitchenId = pipe(
-    'climate.kitchen_trv',
+  const doorTrvId = pipe(
+    'climate.playroom_door_trv',
     Schema.decodeUnknownSync(ClimateEntityId),
   );
 
@@ -29,7 +29,7 @@ describe('getTrvDesiredTargetTemperatures', () => {
 
     // Emit decision points for both TRVs (as would happen when a room updates)
     decisionPoints$.next({
-      climateEntityId: loungeId,
+      climateEntityId: windowTrvId,
       trvTemperature: decodeTemperature(22),
       roomTemperature: decodeTemperature(18),
       roomTargetTemperature: decodeTemperature(20),
@@ -37,7 +37,7 @@ describe('getTrvDesiredTargetTemperatures', () => {
     });
 
     decisionPoints$.next({
-      climateEntityId: kitchenId,
+      climateEntityId: doorTrvId,
       trvTemperature: decodeTemperature(24),
       roomTemperature: decodeTemperature(18),
       roomTargetTemperature: decodeTemperature(20),
@@ -48,17 +48,17 @@ describe('getTrvDesiredTargetTemperatures', () => {
 
     expect(results).toHaveLength(2);
 
-    // Lounge: target = 20 + 22 - 18 = 24, heating required so rounds up
-    const loungeResult = results.find(
-      (r) => r.climateEntityId === loungeId,
+    // Window valve: target = 20 + 22 - 18 = 24, heating required so rounds up
+    const windowTrvResult = results.find(
+      (r) => r.climateEntityId === windowTrvId,
     ) as TrvDesiredTargetTemperature;
-    expect(loungeResult.targetTemperature).toBe(24);
+    expect(windowTrvResult.targetTemperature).toBe(24);
 
-    // Kitchen: target = 20 + 24 - 18 = 26, heating required so rounds up
-    const kitchenResult = results.find(
-      (r) => r.climateEntityId === kitchenId,
+    // Door valve: target = 20 + 24 - 18 = 26, heating required so rounds up
+    const doorTrvResult = results.find(
+      (r) => r.climateEntityId === doorTrvId,
     ) as TrvDesiredTargetTemperature;
-    expect(kitchenResult.targetTemperature).toBe(26);
+    expect(doorTrvResult.targetTemperature).toBe(26);
   });
 
   it('recalculates when TRV temperature changes', async () => {
@@ -69,7 +69,7 @@ describe('getTrvDesiredTargetTemperatures', () => {
 
     // Initial decision point
     decisionPoints$.next({
-      climateEntityId: loungeId,
+      climateEntityId: windowTrvId,
       trvTemperature: decodeTemperature(22),
       roomTemperature: decodeTemperature(18),
       roomTargetTemperature: decodeTemperature(20),
@@ -78,7 +78,7 @@ describe('getTrvDesiredTargetTemperatures', () => {
 
     // TRV internal temperature increases (radiator warming up)
     decisionPoints$.next({
-      climateEntityId: loungeId,
+      climateEntityId: windowTrvId,
       trvTemperature: decodeTemperature(24), // was 22
       roomTemperature: decodeTemperature(18),
       roomTargetTemperature: decodeTemperature(20),
@@ -102,7 +102,7 @@ describe('getTrvDesiredTargetTemperatures', () => {
 
     // Very high offset would exceed maximum
     decisionPoints$.next({
-      climateEntityId: kitchenId,
+      climateEntityId: doorTrvId,
       trvTemperature: decodeTemperature(30),
       roomTemperature: decodeTemperature(10),
       roomTargetTemperature: decodeTemperature(20),
@@ -123,7 +123,7 @@ describe('getTrvDesiredTargetTemperatures', () => {
 
     // Very low offset would go below minimum
     decisionPoints$.next({
-      climateEntityId: loungeId,
+      climateEntityId: windowTrvId,
       trvTemperature: decodeTemperature(10),
       roomTemperature: decodeTemperature(25),
       roomTargetTemperature: decodeTemperature(18),
