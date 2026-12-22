@@ -10,8 +10,6 @@ const config: KnipConfig = {
         '@testing-library/svelte',
         '@tsconfig/svelte',
         'prettier-plugin-svelte',
-        // Used by deep-heating-web via $packages path alias (must be at root for hoisting)
-        'svelte-material-icons',
       ],
     },
 
@@ -95,8 +93,8 @@ const config: KnipConfig = {
   // Ignore binaries that are expected to be used via npx or in CI
   ignoreBinaries: ['only-allow', 'diff'],
 
-  // SvelteKit path aliases - resolved at build time
-  ignoreUnresolved: [/^\$lib\//, /^\$packages\//, /^\.\/\$types$/],
+  // SvelteKit generates these types at build time
+  ignoreUnresolved: [/^\.\/\$types$/],
 
   // Rules configuration
   rules: {

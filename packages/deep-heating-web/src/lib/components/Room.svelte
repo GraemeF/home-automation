@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { apiClientStore } from '$lib/stores/apiClient';
-  import { formatTemperature } from '$lib/temperature';
-  import Fire from '$packages/svelte-material-icons/Fire.svelte';
+  import { apiClientStore } from '#lib/stores/apiClient.ts';
+  import { formatTemperature } from '#lib/temperature.ts';
+  import Fire from 'svelte-material-icons/Fire.svelte';
   import type {
     RoomAdjustment,
     RoomState,

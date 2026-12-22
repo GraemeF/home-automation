@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Spinner from '$lib/components/Spinner.svelte';
-  import { appSettingsStore } from '$lib/stores/appsettings';
-  import { homeStore } from '$lib/stores/home';
+  import Spinner from '#lib/components/Spinner.svelte';
+  import { appSettingsStore } from '#lib/stores/appsettings.ts';
+  import { homeStore } from '#lib/stores/home.ts';
   import '../app.css';
   import type { LayoutData } from './$types';
   import type { Snippet } from 'svelte';

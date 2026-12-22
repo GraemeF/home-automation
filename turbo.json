@@ -14,7 +14,13 @@
     },
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", ".svelte-kit/**", ".next/**", "../../dist/**"]
+      "outputs": [
+        "dist/**",
+        ".svelte-kit/**",
+        "node_modules/$app/**",
+        ".next/**",
+        "../../dist/**"
+      ]
     },
     "test": {
       "dependsOn": ["^build", "lint"],
@@ -40,7 +46,6 @@
         "src/**/*.svelte",
         "tsconfig*.json",
         "package.json",
-        "svelte.config.js",
         "vite.config.js"
       ],
       "cache": true
@@ -76,7 +81,7 @@
       ]
     },
     "sync": {
-      "outputs": [".svelte-kit/**"]
+      "outputs": [".svelte-kit/**", "node_modules/$app/**"]
     },
     "format": {
       "outputs": []

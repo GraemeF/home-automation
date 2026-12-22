@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { formatTemperature } from '$lib/temperature';
-  import ColderActiveIcon from '$packages/svelte-material-icons/MinusCircle.svelte';
-  import ColderIcon from '$packages/svelte-material-icons/MinusCircleOutline.svelte';
-  import WarmerActiveIcon from '$packages/svelte-material-icons/PlusCircle.svelte';
-  import WarmerIcon from '$packages/svelte-material-icons/PlusCircleOutline.svelte';
+  import { formatTemperature } from '#lib/temperature.ts';
+  import ColderActiveIcon from 'svelte-material-icons/MinusCircle.svelte';
+  import ColderIcon from 'svelte-material-icons/MinusCircleOutline.svelte';
+  import WarmerActiveIcon from 'svelte-material-icons/PlusCircle.svelte';
+  import WarmerIcon from 'svelte-material-icons/PlusCircleOutline.svelte';
   import {
     decodeTemperature,
     type RoomState,
