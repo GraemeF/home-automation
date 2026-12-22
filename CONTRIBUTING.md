@@ -123,6 +123,13 @@ changes `bun.lock` or a package's `package.json` without regenerating it:
 $ nix develop --command bash -c 'bunx turbo prune deep-heating-server @home-automation/deep-heating-web --docker --out-dir=pruned && bun2nix --lock-file pruned/bun.lock --output-file bun-deep-heating.nix'
 ```
 
+## Keeping real homes out of the repository
+
+Never put a value from a real home in the repository. That covers room layouts,
+entity ids, addresses, schedules and tokens, in files, tests, fixtures and
+commit messages. Use invented ones instead, such as
+`climate.living_room_trv`.
+
 ## Opening a pull request
 
 Everything reaches `main` through a pull request, squash-merged, so the title
