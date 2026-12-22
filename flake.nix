@@ -66,6 +66,16 @@
               echo "Copying pruned bun.lock from turbo prune output..."
               cp pruned/bun.lock $out/
 
+              # turbo before 2.8.18 omits some or all overrides from the lockfile it
+              # writes. bun then sees a lockfile that disagrees with package.json
+              # and resolves every dependency again, which needs network access.
+              echo "Copying overrides from the full bun.lock..."
+              sed -n '/^  "overrides": {/,/^  }/p' bun.lock > overrides.txt
+              sed -i \
+                -e '/^  "overrides": {/,/^  }/d' \
+                -e '/^  "workspaces": {/,/^  },/{/^  },/r overrides.txt' -e '}' \
+                $out/bun.lock
+
               # Copy root config files not included by turbo prune
               echo "Copying root config files..."
               cp tsconfig.base.json $out/ || true
