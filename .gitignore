@@ -49,7 +49,7 @@ Thumbs.db
 .turbo
 out/
 
-# Claude
+# Local settings
 *.local.json
 
 # Mise local config
