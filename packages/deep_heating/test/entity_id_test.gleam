@@ -73,7 +73,7 @@ pub fn goodnight_entity_id_accepts_event_prefix_test() {
 }
 
 pub fn goodnight_entity_id_accepts_input_button_prefix_test() {
-  goodnight_entity_id("input_button.goodnight")
+  goodnight_entity_id("input_button.bedtime")
   |> should.be_ok
 }
 

@@ -5,8 +5,6 @@ on:
   push:
     branches:
       - beta
-    paths-ignore:
-      - '.beads/**'
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 

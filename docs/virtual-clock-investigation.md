@@ -1,10 +1,10 @@
-# Virtual Clock Investigation (dh-33jq.74)
+# Virtual Clock Investigation
 
 Investigation into whether a virtual clock pattern similar to Effect's `TestClock` is feasible in Gleam/OTP for deterministic timer testing.
 
 ## Context
 
-The fix for dh-33jq.72 uses `spy_send_after` with manual message delivery for deterministic timer testing. This works for single-timer-at-a-time scenarios, but has a latent danger: tests could deliver timer messages in impossible orders when multiple timers are pending.
+The timer tests use `spy_send_after` with manual message delivery for deterministic timer testing. This works for single-timer-at-a-time scenarios, but has a latent danger: tests could deliver timer messages in impossible orders when multiple timers are pending.
 
 ## Current Implementation
 
@@ -258,12 +258,6 @@ Defer:
 - Multi-message-type support
 - Timer cancellation
 - Cross-actor clock sharing
-
-## Related Issues
-
-- **dh-33jq.72:** Timer test fix that prompted this investigation
-- **dh-33jq.73:** Another timer test that could benefit
-- **dh-h4b2.8:** spy_and_instant_send_after variant (simpler alternative)
 
 ## Conclusion
 

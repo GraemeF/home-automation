@@ -154,7 +154,7 @@ const default_ha_command_debounce_ms = 5000
 ///
 /// This properly terminates all manually-started actors that are not
 /// directly supervised by the OTP supervisor. Without this, those actors
-/// would survive the supervisor termination (see dh-33jq.76).
+/// would survive the supervisor termination.
 pub fn shutdown(sup: Supervisor) -> Nil {
   // 1. Send graceful Shutdown to actors that support it
   process.send(sup.house_mode_subject, house_mode_actor.Shutdown)

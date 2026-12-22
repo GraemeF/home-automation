@@ -362,7 +362,7 @@ fn start_fake_ha_with_cold_rooms(
       // Configure sleep button - not pressed recently
       fake_ha_server.set_input_button(
         server,
-        "input_button.goodnight",
+        "input_button.bedtime",
         "2020-01-01T00:00:00+00:00",
       )
 
@@ -420,7 +420,7 @@ fn start_fake_ha_with_warm_rooms(
       // Configure sleep button
       fake_ha_server.set_input_button(
         server,
-        "input_button.goodnight",
+        "input_button.bedtime",
         "2020-01-01T00:00:00+00:00",
       )
 
@@ -503,7 +503,7 @@ fn press_sleep_button(server: fake_ha_server.Server) -> Nil {
   // Update the sleep button timestamp to "now"
   fake_ha_server.set_input_button(
     server,
-    "input_button.goodnight",
+    "input_button.bedtime",
     "2026-01-05T22:30:00+00:00",
   )
 }
@@ -592,7 +592,7 @@ fn make_test_home_config() -> HomeConfig {
   let assert Ok(sensor_id) =
     entity_id.sensor_entity_id("sensor.lounge_temperature")
   let assert Ok(sleep_switch) =
-    entity_id.goodnight_entity_id("input_button.goodnight")
+    entity_id.goodnight_entity_id("input_button.bedtime")
   let assert Ok(heating_id) =
     entity_id.climate_entity_id("climate.main_heating")
 
@@ -738,7 +738,7 @@ fn start_fake_ha_with_mixed_rooms(
       // Configure sleep button - not pressed recently
       fake_ha_server.set_input_button(
         server,
-        "input_button.goodnight",
+        "input_button.bedtime",
         "2020-01-01T00:00:00+00:00",
       )
 
@@ -758,7 +758,7 @@ fn make_multi_room_home_config() -> HomeConfig {
   let assert Ok(bedroom_sensor_id) =
     entity_id.sensor_entity_id("sensor.bedroom_temperature")
   let assert Ok(sleep_switch) =
-    entity_id.goodnight_entity_id("input_button.goodnight")
+    entity_id.goodnight_entity_id("input_button.bedtime")
   let assert Ok(heating_id) =
     entity_id.climate_entity_id("climate.main_heating")
 
