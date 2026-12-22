@@ -21,6 +21,7 @@
       "original": {
         "owner": "nix-community",
         "repo": "bun2nix",
+        "rev": "29d2c26c269b2bc7d8885c6a2fc90ec0fc86ec40",
         "type": "github"
       }
     },

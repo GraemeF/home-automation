@@ -7,9 +7,23 @@
   "prConcurrentLimit": 1,
   "minimumReleaseAge": "5 days",
   "nix": {
-    "enabled": true
+    "enabled": true,
+    "lockFileMaintenance": {
+      "description": "Only a lock file refresh moves an input that follows a branch, such as nixpkgs. A refresh has no release timestamp, so requiring a release age leaves it pending for ever",
+      "enabled": true,
+      "schedule": ["* * * * 1"],
+      "minimumReleaseAge": null,
+      "prConcurrentLimit": 0,
+      "prHourlyLimit": 0
+    }
   },
   "packageRules": [
+    {
+      "description": "flake.nix holds bun2nix at a commit, which is updated by hand",
+      "matchManagers": ["nix"],
+      "matchDepNames": ["bun2nix"],
+      "enabled": false
+    },
     {
       "description": "Renovate gives pin updates no release timestamp, so requiring one leaves them pending for ever",
       "matchUpdateTypes": ["pin", "pinDigest"],
