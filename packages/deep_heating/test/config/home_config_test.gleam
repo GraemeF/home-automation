@@ -116,12 +116,12 @@ pub fn parse_multiple_trvs_test() {
     {
       \"rooms\": [
         {
-          \"name\": \"Main Floor\",
+          \"name\": \"Playroom\",
           \"temperatureSensorEntityId\": null,
           \"climateEntityIds\": [
-            \"climate.living_room_trv\",
-            \"climate.kitchen_trv\",
-            \"climate.landing_trv\"
+            \"climate.playroom_window_trv\",
+            \"climate.playroom_door_trv\",
+            \"climate.playroom_corner_trv\"
           ],
           \"schedule\": null
         }
@@ -138,9 +138,9 @@ pub fn parse_multiple_trvs_test() {
   let assert [room, ..] = config.rooms
   room.climate_entity_ids
   |> should.equal([
-    entity_id.climate_entity_id("climate.living_room_trv") |> should.be_ok,
-    entity_id.climate_entity_id("climate.kitchen_trv") |> should.be_ok,
-    entity_id.climate_entity_id("climate.landing_trv") |> should.be_ok,
+    entity_id.climate_entity_id("climate.playroom_window_trv") |> should.be_ok,
+    entity_id.climate_entity_id("climate.playroom_door_trv") |> should.be_ok,
+    entity_id.climate_entity_id("climate.playroom_corner_trv") |> should.be_ok,
   ])
 }
 
