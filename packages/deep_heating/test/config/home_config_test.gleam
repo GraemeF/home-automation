@@ -63,13 +63,13 @@ pub fn parse_full_config_test() {
           \"temperatureSensorEntityId\": \"sensor.kitchen_temp\",
           \"climateEntityIds\": [\"climate.kitchen_trv\"],
           \"schedule\": {
-            \"monday\": { \"07:00\": 20.0, \"22:00\": 16.0 },
-            \"tuesday\": { \"07:00\": 20.0 },
-            \"wednesday\": { \"07:00\": 20.0 },
-            \"thursday\": { \"07:00\": 20.0 },
-            \"friday\": { \"07:00\": 20.0 },
-            \"saturday\": { \"08:00\": 19.0 },
-            \"sunday\": { \"08:00\": 19.0 }
+            \"monday\": { \"08:30\": 17.0, \"21:30\": 15.0 },
+            \"tuesday\": { \"08:30\": 17.0 },
+            \"wednesday\": { \"08:30\": 17.0 },
+            \"thursday\": { \"08:30\": 17.0 },
+            \"friday\": { \"08:30\": 17.0 },
+            \"saturday\": { \"09:30\": 18.5 },
+            \"sunday\": { \"09:30\": 18.5 }
           }
         }
       ],
@@ -96,17 +96,17 @@ pub fn parse_full_config_test() {
 
   // Verify Monday has correct entries (checking via get_scheduled_temperature)
 
-  // Find the 07:00 entry
-  let assert Ok(time_0700) = schedule.time_of_day(7, 0)
-  let target_at_0700 =
-    schedule.get_scheduled_temperature(sched, schedule.Monday, time_0700)
-  target_at_0700 |> should.equal(temperature.temperature(20.0))
+  // Find the 08:30 entry
+  let assert Ok(time_0830) = schedule.time_of_day(8, 30)
+  let target_at_0830 =
+    schedule.get_scheduled_temperature(sched, schedule.Monday, time_0830)
+  target_at_0830 |> should.equal(temperature.temperature(17.0))
 
-  // Find the 22:00 entry
-  let assert Ok(time_2200) = schedule.time_of_day(22, 0)
-  let target_at_2200 =
-    schedule.get_scheduled_temperature(sched, schedule.Monday, time_2200)
-  target_at_2200 |> should.equal(temperature.temperature(16.0))
+  // Find the 21:30 entry
+  let assert Ok(time_2130) = schedule.time_of_day(21, 30)
+  let target_at_2130 =
+    schedule.get_scheduled_temperature(sched, schedule.Monday, time_2130)
+  target_at_2130 |> should.equal(temperature.temperature(15.0))
 }
 
 pub fn parse_multiple_trvs_test() {
