@@ -615,13 +615,13 @@
     url = "https://registry.npmjs.org/@testing-library/dom/-/dom-10.4.1.tgz";
     hash = "sha512-o4PXJQidqJl82ckFaXUeoAW+XysPLauYI43Abki5hABd853iMhitooc6znOnczgbTYmEP6U6/y1ZyKAIsvMKGg==";
   };
-  "@testing-library/svelte-core@1.0.0" = fetchurl {
-    url = "https://registry.npmjs.org/@testing-library/svelte-core/-/svelte-core-1.0.0.tgz";
-    hash = "sha512-VkUePoLV6oOYwSUvX6ShA8KLnJqZiYMIbP2JW2t0GLWLkJxKGvuH5qrrZBV/X7cXFnLGuFQEC7RheYiZOW68KQ==";
+  "@testing-library/svelte-core@1.1.3" = fetchurl {
+    url = "https://registry.npmjs.org/@testing-library/svelte-core/-/svelte-core-1.1.3.tgz";
+    hash = "sha512-KkMAvXeWorxN2Yn0kdC1lfoAItxpoj4uOWzxK5leDrNxonLvS5nwBFvztrroyTszQ0Wf/EU6iLT8JhY5qcn22g==";
   };
-  "@testing-library/svelte@5.3.1" = fetchurl {
-    url = "https://registry.npmjs.org/@testing-library/svelte/-/svelte-5.3.1.tgz";
-    hash = "sha512-8Ez7ZOqW5geRf9PF5rkuopODe5RGy3I9XR+kc7zHh26gBiktLaxTfKmhlGaSHYUOTQE7wFsLMN9xCJVCszw47w==";
+  "@testing-library/svelte@5.4.2" = fetchurl {
+    url = "https://registry.npmjs.org/@testing-library/svelte/-/svelte-5.4.2.tgz";
+    hash = "sha512-4o31E4HGo5BU5KwPkulNRocEden+7Tt9JYm9uhln5ajF7DULeyFA46BBWVfKJ8Ms9B3JmOFPTIiVamH7n3KpuQ==";
   };
   "@tsconfig/svelte@5.0.9" = fetchurl {
     url = "https://registry.npmjs.org/@tsconfig/svelte/-/svelte-5.0.9.tgz";
