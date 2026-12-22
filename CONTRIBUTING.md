@@ -98,13 +98,13 @@ schedules. A minimal one looks like this:
       "temperatureSensorEntityId": "sensor.kitchen_temp",
       "climateEntityIds": ["climate.kitchen_trv"],
       "schedule": {
-        "monday": { "07:00": 20.0, "22:00": 16.0 },
-        "tuesday": { "07:00": 20.0 },
-        "wednesday": { "07:00": 20.0 },
-        "thursday": { "07:00": 20.0 },
-        "friday": { "07:00": 20.0 },
-        "saturday": { "08:00": 19.0 },
-        "sunday": { "08:00": 19.0 }
+        "monday": { "08:30": 17.0, "21:30": 15.0 },
+        "tuesday": { "08:30": 17.0 },
+        "wednesday": { "08:30": 17.0 },
+        "thursday": { "08:30": 17.0 },
+        "friday": { "08:30": 17.0 },
+        "saturday": { "09:30": 18.5 },
+        "sunday": { "09:30": 18.5 }
       }
     }
   ],

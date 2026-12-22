@@ -182,7 +182,7 @@ fn raw_schedule_decoder() -> Decoder(RawWeekSchedule) {
 
 fn day_schedule_decoder() -> Decoder(Dict(String, Float)) {
   // Decode a dict of time strings to temperature floats
-  // The JSON looks like: { "07:00": 20.0, "22:00": 16.0 }
+  // The JSON looks like: { "08:30": 17.0, "21:30": 15.0 }
   decode.dict(decode.string, number_decoder())
 }
 
