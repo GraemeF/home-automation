@@ -1,5 +1,5 @@
 import { Effect, Schema } from 'effect';
-import { appSettingsStore } from '$lib/stores/appsettings';
+import { appSettingsStore } from '#lib/stores/appsettings.ts';
 import { derived, writable, type Readable } from 'svelte/store';
 import {
   ClientMessage,

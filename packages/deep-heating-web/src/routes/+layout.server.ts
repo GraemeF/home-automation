@@ -1,4 +1,4 @@
-import type { AppSettings } from '$lib/stores/appsettings';
+import type { AppSettings } from '#lib/stores/appsettings.ts';
 import type { LayoutServerLoad } from './$types';
 
 const getApiUrl = (request: Request) => {

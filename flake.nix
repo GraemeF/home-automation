@@ -196,7 +196,7 @@
               echo "Installing web build to $out..."
               mkdir -p $out
 
-              # SvelteKit adapter-bun outputs to dist/packages/deep-heating-web (see svelte.config.js)
+              # The SvelteKit adapter outputs to dist/packages/deep-heating-web (see vite.config.js)
               cp -r dist/packages/deep-heating-web/* $out/
 
               echo "Web build installed: $(du -sh $out | cut -f1)"
@@ -260,7 +260,7 @@ exec ${pkgs.bun}/bin/bun run $out/lib/deep-heating/server/bundle.js "\$@"
 EOF
               chmod +x $out/bin/deep-heating-server
 
-              # Create web wrapper script (runs with Bun, svelte-adapter-bun output)
+              # Create web wrapper script (runs the SvelteKit adapter-node output with Bun)
               cat > $out/bin/deep-heating-web <<EOF
 #!/bin/sh
 exec ${pkgs.bun}/bin/bun run $out/lib/deep-heating/web/index.js "\$@"

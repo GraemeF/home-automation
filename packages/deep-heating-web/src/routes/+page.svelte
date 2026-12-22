@@ -1,9 +1,9 @@
 <script lang="ts">
-  import Heating from '$lib/components/Heating.svelte';
-  import Room from '$lib/components/Room.svelte';
-  import { appSettingsStore } from '$lib/stores/appsettings';
-  import { homeStore } from '$lib/stores/home';
-  import { compareByRoomTemperature } from '$lib/temperature';
+  import Heating from '#lib/components/Heating.svelte';
+  import Room from '#lib/components/Room.svelte';
+  import { appSettingsStore } from '#lib/stores/appsettings.ts';
+  import { homeStore } from '#lib/stores/home.ts';
+  import { compareByRoomTemperature } from '#lib/temperature.ts';
   import { Array, Option, pipe } from 'effect';
 
   let popOutDialog: HTMLDialogElement;
