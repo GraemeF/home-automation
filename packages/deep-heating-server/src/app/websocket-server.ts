@@ -2,7 +2,6 @@
  * WebSocket Server Implementation
  *
  * A WebSocket server using Bun's native WebSocket API with Effect patterns.
- * Adapted from brownsauce eventsourcing-transport-websocket patterns.
  */
 
 import { Brand, Effect, HashMap, pipe, Ref, Schema } from 'effect';
