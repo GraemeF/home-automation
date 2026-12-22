@@ -23,8 +23,8 @@ describe('shareReplayLatestDistinctByKey', () => {
 
       // Emit values
       source$.next({ climateEntityId: 'bedroom', temperature: 18 });
-      source$.next({ climateEntityId: 'office', temperature: 20 });
-      source$.next({ climateEntityId: 'lounge', temperature: 19 });
+      source$.next({ climateEntityId: 'study', temperature: 20 });
+      source$.next({ climateEntityId: 'living_room', temperature: 19 });
 
       // Clean up first subscriber
       firstSub.unsubscribe();
@@ -40,8 +40,8 @@ describe('shareReplayLatestDistinctByKey', () => {
           expect(arr).toHaveLength(3);
           expect(arr.map((v) => v.climateEntityId).sort()).toEqual([
             'bedroom',
-            'lounge',
-            'office',
+            'living_room',
+            'study',
           ]);
         }),
       );
@@ -57,10 +57,10 @@ describe('shareReplayLatestDistinctByKey', () => {
     // Emit after a small delay to ensure subscription is established
     setTimeout(() => {
       source$.next({ climateEntityId: 'bedroom', temperature: 18 });
-      source$.next({ climateEntityId: 'gymnasium', temperature: 15 });
-      source$.next({ climateEntityId: 'hall', temperature: 17 });
-      source$.next({ climateEntityId: 'lounge', temperature: 19 });
-      source$.next({ climateEntityId: 'office', temperature: 20 });
+      source$.next({ climateEntityId: 'dining_room', temperature: 15 });
+      source$.next({ climateEntityId: 'landing', temperature: 17 });
+      source$.next({ climateEntityId: 'living_room', temperature: 19 });
+      source$.next({ climateEntityId: 'study', temperature: 20 });
     }, 10);
 
     return pipe(
@@ -110,7 +110,7 @@ describe('shareReplayLatestDistinctByKey', () => {
     // Emit after a small delay to ensure subscription is established
     setTimeout(() => {
       source$.next({ climateEntityId: 'bedroom', temperature: 18 });
-      source$.next({ climateEntityId: 'office', temperature: 20 });
+      source$.next({ climateEntityId: 'study', temperature: 20 });
       source$.next({ climateEntityId: 'bedroom', temperature: 22 });
     }, 10);
 

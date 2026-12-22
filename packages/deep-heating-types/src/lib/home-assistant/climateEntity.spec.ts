@@ -3,7 +3,7 @@ import { Effect, pipe, Schema } from 'effect';
 import { ClimateEntity } from './entity';
 
 const exampleClimateEntity = {
-  entity_id: 'climate.bedroom_radiator',
+  entity_id: 'climate.spare_room_trv',
   state: 'off',
   attributes: {
     hvac_modes: ['auto', 'heat', 'off'],
@@ -14,13 +14,13 @@ const exampleClimateEntity = {
     temperature: 7.0,
     hvac_action: 'idle',
     preset_mode: 'none',
-    friendly_name: 'Bedroom Radiator',
+    friendly_name: 'Spare Room TRV',
     supported_features: 17,
   },
-  last_changed: '2023-09-30T16:18:33.488856+00:00',
-  last_updated: '2023-09-30T16:18:33.488856+00:00',
+  last_changed: '2024-01-01T12:00:00.123456+00:00',
+  last_updated: '2024-01-01T12:00:00.123456+00:00',
   context: {
-    id: '01HBKE4VCG4JEPC98318WP444T',
+    id: 'some-id',
     parent_id: null,
     user_id: null,
   },
@@ -35,8 +35,8 @@ describe('climate', () => {
         Effect.map((result) => {
           expect(result).toStrictEqual({
             ...exampleClimateEntity,
-            last_changed: new Date('2023-09-30T16:18:33.488Z'),
-            last_updated: new Date('2023-09-30T16:18:33.488Z'),
+            last_changed: new Date('2024-01-01T12:00:00.123Z'),
+            last_updated: new Date('2024-01-01T12:00:00.123Z'),
           });
         }),
       ),

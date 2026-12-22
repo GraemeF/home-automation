@@ -85,7 +85,7 @@ interest :)
 
 | variable name      | description                                                                                                                               |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `SUPERVISOR_URL`   | The URL of your Home Assistant instance, e.g. `http://homeassistant.lan:8123`                                                             |
+| `SUPERVISOR_URL`   | The URL of your Home Assistant instance, e.g. `http://homeassistant.local:8123`                                                           |
 | `SUPERVISOR_TOKEN` | A [long-lived access token](https://developers.home-assistant.io/docs/auth_api/#long-lived-access-token) for your Home Assistant instance |
 | `HOME_CONFIG_PATH` | The path to your home configuration file, e.g. `/config/home.json`                                                                        |
 
@@ -138,13 +138,13 @@ A schedule defines the target temperatures for a room, for each day of the week.
 
 ```json
 {
-  "monday": { "07:00": 18, "17:00": 21, "23:45": 15 },
-  "tuesday": { "07:00": 18, "17:00": 21, "23:45": 15 },
-  "wednesday": { "07:00": 18, "17:00": 21, "23:45": 15 },
-  "thursday": { "07:00": 18, "17:00": 21, "23:45": 15 },
-  "friday": { "07:00": 18, "17:00": 21, "23:45": 15 },
-  "saturday": { "07:00": 18, "17:00": 21, "23:45": 15 },
-  "sunday": { "07:00": 18, "17:00": 21, "23:45": 15 }
+  "monday": { "06:30": 19, "18:00": 20, "22:30": 16 },
+  "tuesday": { "06:30": 19, "18:00": 20, "22:30": 16 },
+  "wednesday": { "06:30": 19, "18:00": 20, "22:30": 16 },
+  "thursday": { "06:30": 19, "18:00": 20, "22:30": 16 },
+  "friday": { "06:30": 19, "18:00": 20, "22:30": 16 },
+  "saturday": { "06:30": 19, "18:00": 20, "22:30": 16 },
+  "sunday": { "06:30": 19, "18:00": 20, "22:30": 16 }
 }
 ```
 

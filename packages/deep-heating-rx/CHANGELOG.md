@@ -89,7 +89,7 @@
   The `trvControlStates$` stream was using `share()` at the end of its pipeline,
   which doesn't replay values to new subscribers. This caused downstream
   `combineLatest` chains to never fire for TRVs that didn't receive continuous
-  updates - only the Office radiator was being controlled while all other rooms
+  updates - only one radiator was being controlled while all other rooms
   remained cold.
 
   Changed to use `shareReplayLatestDistinctByKey` which maintains a map of the
@@ -103,7 +103,7 @@
 
   The `getTrvScheduledTargetTemperatures` function was using `combineLatest` which
   only stores the latest value from each input stream. When the 60-second timer
-  fired, it only re-emitted for the last TRV to have updated (typically Office),
+  fired, it only re-emitted for the last TRV to have updated,
   causing other radiators to stop receiving target temperature updates.
 
   Added `shareReplayLatestDistinctByKey` to properly store and replay each TRV's

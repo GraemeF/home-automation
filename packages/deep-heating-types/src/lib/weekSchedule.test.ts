@@ -43,30 +43,30 @@ describe('Weekly schedule', () => {
     });
   });
 
-  describe('Living Area schedule on Wednesday evening', () => {
-    const livingAreaSchedule = decodeWeekSchedule({
-      monday: { '07:00': 20, '17:00': 21, '23:45': 15 },
-      tuesday: { '07:00': 20, '17:00': 21, '23:45': 15 },
-      wednesday: { '07:00': 20, '17:00': 21, '23:45': 15 },
-      thursday: { '07:00': 20, '17:00': 21, '23:45': 15 },
-      friday: { '07:00': 20, '17:00': 21, '23:45': 15 },
-      saturday: { '07:00': 19, '10:00': 21, '17:00': 21, '23:45': 15 },
-      sunday: { '07:00': 19, '10:00': 21, '17:00': 21, '23:45': 15 },
+  describe('Living Room schedule on Thursday evening', () => {
+    const livingRoomSchedule = decodeWeekSchedule({
+      monday: { '06:30': 19, '18:00': 20, '22:30': 16 },
+      tuesday: { '06:30': 19, '18:00': 20, '22:30': 16 },
+      wednesday: { '06:30': 19, '18:00': 20, '22:30': 16 },
+      thursday: { '06:30': 19, '18:00': 20, '22:30': 16 },
+      friday: { '06:30': 19, '18:00': 20, '22:30': 16 },
+      saturday: { '08:00': 18, '11:00': 20, '18:00': 20, '22:30': 16 },
+      sunday: { '08:00': 18, '11:00': 20, '18:00': 20, '22:30': 16 },
     });
 
-    it('at 18:13 should have current target of 21 (active since 17:00)', () => {
-      // Wednesday 4th December 2025 at 18:13
+    it('at 18:13 should have current target of 20 (active since 18:00)', () => {
+      // Thursday 4th December 2025 at 18:13
       const slots = toHeatingSchedule(
-        livingAreaSchedule,
+        livingRoomSchedule,
         DateTime.local(2025, 12, 4, 18, 13),
       );
 
-      // The current slot (slots[0]) should be the 17:00 slot with target 21
+      // The current slot (slots[0]) should be the 18:00 slot with target 20
       const nowSlot = slots[0];
-      expect(nowSlot.targetTemperature).toEqual(21);
-      // The start should be Wednesday 17:00 (today, since we're past 17:00)
+      expect(nowSlot.targetTemperature).toEqual(20);
+      // The start should be Thursday 18:00 (today, since we're past 18:00)
       expect(nowSlot.start).toEqual(
-        DateTime.local(2025, 12, 4, 17, 0).toJSDate(),
+        DateTime.local(2025, 12, 4, 18, 0).toJSDate(),
       );
     });
   });

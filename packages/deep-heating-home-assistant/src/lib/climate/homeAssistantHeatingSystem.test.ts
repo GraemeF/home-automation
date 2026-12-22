@@ -7,7 +7,7 @@ import { HomeAssistantApiTest } from '../home-assistant-api';
 describe('HomeAssistantHeatingSystemLive', () => {
   const testHome: Home = {
     heatingId: 'climate.main',
-    sleepSwitchId: 'input_button.goodnight',
+    sleepSwitchId: 'input_button.bedtime',
     rooms: [],
   };
 
