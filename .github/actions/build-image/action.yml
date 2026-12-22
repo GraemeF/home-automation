@@ -1,0 +1,24 @@
+name: Build image
+description: Build the add-on's Docker image from the flake, leaving the image tarball at ./result
+
+inputs:
+  github-token:
+    description: 'GitHub token for the Nix installer'
+    required: true
+
+runs:
+  using: 'composite'
+  steps:
+    # Multi-user mode enables the sandbox, which bun2nix derivations need.
+    # Single-user Nix on GitHub's runners has no sandbox, and the build hangs.
+    - name: Install Nix
+      uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+      with:
+        github_access_token: ${{ inputs.github-token }}
+        extra_nix_config: |
+          experimental-features = nix-command flakes
+          accept-flake-config = true
+
+    - name: Build Docker image with Nix
+      shell: bash
+      run: nix build .#dockerImage --print-build-logs
