@@ -41,7 +41,7 @@
               );
           };
 
-          # Parse manifest.toml to extract hex packages (like my-round)
+          # Parse manifest.toml to extract hex packages
           manifestContent = builtins.readFile ./packages/deep_heating/manifest.toml;
 
           parseManifestPackages = let
