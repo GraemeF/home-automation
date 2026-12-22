@@ -1,0 +1,23 @@
+{
+  "rooms": [
+    {
+      "name": "Living Room",
+      "temperatureSensorEntityId": "sensor.living_room_temperature",
+      "climateEntityIds": [
+        "climate.living_room_trv",
+        "climate.dining_room_trv"
+      ],
+      "schedule": {
+        "monday": { "06:30": 19, "18:00": 20, "22:30": 16 },
+        "tuesday": { "06:30": 19, "18:00": 20, "22:30": 16 },
+        "wednesday": { "06:30": 19, "18:00": 20, "22:30": 16 },
+        "thursday": { "06:30": 19, "18:00": 20, "22:30": 16 },
+        "friday": { "06:30": 19, "18:00": 20, "22:30": 16 },
+        "saturday": { "08:00": 18, "11:00": 20, "18:00": 20, "22:30": 16 },
+        "sunday": { "08:00": 18, "11:00": 20, "18:00": 20, "22:30": 16 }
+      }
+    }
+  ],
+  "sleepSwitchId": "input_button.bedtime",
+  "heatingId": "climate.main"
+}

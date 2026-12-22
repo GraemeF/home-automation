@@ -15,14 +15,14 @@ import { HomeAssistantApiTest, getEntities } from './home-assistant-api';
 const exampleStates = [
   {
     entity_id: 'sensor.sun_next_dawn',
-    state: '2023-10-01T05:30:22+00:00',
+    state: '2024-01-01T12:00:00+00:00',
     attributes: {
       device_class: 'timestamp',
       icon: 'mdi:sun-clock',
       friendly_name: 'Sun Next dawn',
     },
-    last_changed: '2023-09-30T15:49:07.488183+00:00',
-    last_updated: '2023-09-30T15:49:07.488183+00:00',
+    last_changed: '2024-01-01T12:00:00.123456+00:00',
+    last_updated: '2024-01-01T12:00:00.123456+00:00',
     context: {
       id: 'some-id',
       parent_id: null,
@@ -30,7 +30,7 @@ const exampleStates = [
     },
   },
   {
-    entity_id: 'event.lounge_switch_button_3',
+    entity_id: 'event.wall_switch_button_3',
     state: 'unknown',
     attributes: {
       event_types: [
@@ -42,10 +42,10 @@ const exampleStates = [
       ],
       event_type: null,
       device_class: 'button',
-      friendly_name: 'Lounge Switch Button 3',
+      friendly_name: 'Wall Switch Button 3',
     },
-    last_changed: '2023-09-30T15:49:08.197062+00:00',
-    last_updated: '2023-09-30T15:49:08.197062+00:00',
+    last_changed: '2024-01-01T12:00:00.123456+00:00',
+    last_updated: '2024-01-01T12:00:00.123456+00:00',
     context: {
       id: 'another-id',
       parent_id: null,
@@ -53,7 +53,7 @@ const exampleStates = [
     },
   },
   {
-    entity_id: 'light.kitchen_hob_right',
+    entity_id: 'light.desk_lamp',
     state: 'off',
     attributes: {
       min_color_temp_kelvin: 2000,
@@ -64,11 +64,11 @@ const exampleStates = [
       supported_color_modes: ['color_temp', 'xy'],
       mode: 'normal',
       dynamics: 'none',
-      friendly_name: 'Kitchen hob right',
+      friendly_name: 'Desk lamp',
       supported_features: 44,
     },
-    last_changed: '2023-09-30T18:28:55.264217+00:00',
-    last_updated: '2023-09-30T18:28:55.264217+00:00',
+    last_changed: '2024-01-01T12:00:00.123456+00:00',
+    last_updated: '2024-01-01T12:00:00.123456+00:00',
     context: {
       id: 'id-3',
       parent_id: null,
@@ -76,7 +76,7 @@ const exampleStates = [
     },
   },
   {
-    entity_id: 'climate.kitchen',
+    entity_id: 'climate.living_room',
     state: 'off',
     attributes: {
       hvac_modes: ['auto', 'heat', 'off'],
@@ -87,11 +87,11 @@ const exampleStates = [
       temperature: 7.0,
       hvac_action: 'idle',
       preset_mode: 'none',
-      friendly_name: 'Kitchen',
+      friendly_name: 'Living Room',
       supported_features: 17,
     },
-    last_changed: '2023-09-30T15:49:08.636456+00:00',
-    last_updated: '2023-09-30T16:09:23.756730+00:00',
+    last_changed: '2024-01-01T12:00:00.123456+00:00',
+    last_updated: '2024-01-01T12:00:00.123456+00:00',
     context: {
       id: 'id-2',
       parent_id: null,
@@ -99,7 +99,7 @@ const exampleStates = [
     },
   },
   {
-    entity_id: 'climate.panel_heater',
+    entity_id: 'climate.electric_heater',
     state: 'off',
     attributes: {
       hvac_modes: ['off', 'heat'],
@@ -108,11 +108,11 @@ const exampleStates = [
       target_temp_step: 1.0,
       current_temperature: 19.0,
       temperature: 8.0,
-      friendly_name: 'Panel heater',
+      friendly_name: 'Electric heater',
       supported_features: 1,
     },
-    last_changed: '2023-09-30T15:49:08.480609+00:00',
-    last_updated: '2023-09-30T15:49:08.480609+00:00',
+    last_changed: '2024-01-01T12:00:00.123456+00:00',
+    last_updated: '2024-01-01T12:00:00.123456+00:00',
     context: {
       id: 'id-4',
       parent_id: null,
@@ -120,8 +120,8 @@ const exampleStates = [
     },
   },
   {
-    entity_id: 'event.hall_button_button_1',
-    state: '2023-10-07T22:24:18.321+00:00',
+    entity_id: 'event.bedside_button_button_1',
+    state: '2024-01-01T12:00:00.123+00:00',
     attributes: {
       event_types: [
         'initial_press',
@@ -132,30 +132,30 @@ const exampleStates = [
       ],
       event_type: 'short_release',
       device_class: 'button',
-      friendly_name: 'Hall Button Button 1',
+      friendly_name: 'Bedside Button Button 1',
     },
-    last_changed: '2023-10-07T22:24:18.322157+00:00',
-    last_updated: '2023-10-07T22:24:18.322157+00:00',
+    last_changed: '2024-01-01T12:00:00.123456+00:00',
+    last_updated: '2024-01-01T12:00:00.123456+00:00',
     context: {
-      id: '01HC63VJWJQBDPBGT1GSY0DDZS',
+      id: 'id-8',
       parent_id: null,
       user_id: null,
     },
   },
   {
-    entity_id: 'input_button.goodnight',
-    state: '2023-11-06T15:55:43.780707+00:00',
+    entity_id: 'input_button.bedtime',
+    state: '2024-01-01T12:00:00.123456+00:00',
     attributes: {
       editable: true,
       icon: 'mdi:sleep',
-      friendly_name: 'Goodnight',
+      friendly_name: 'Bedtime',
     },
-    last_changed: '2023-11-06T15:55:43.781002+00:00',
-    last_updated: '2023-11-06T15:55:43.781002+00:00',
+    last_changed: '2024-01-01T12:00:00.123456+00:00',
+    last_updated: '2024-01-01T12:00:00.123456+00:00',
     context: {
-      id: '01HEJNHMRZJF9R8V0M6FE9CKJ8',
+      id: 'id-9',
       parent_id: null,
-      user_id: 'fc1789cda34e4ca1927b07140b90a16f',
+      user_id: 'some-user-id',
     },
   },
   {
@@ -173,8 +173,8 @@ const exampleStates = [
       friendly_name: 'Heating thermostat',
       supported_features: 17,
     },
-    last_changed: '2023-09-30T15:49:08.637521+00:00',
-    last_updated: '2023-09-30T16:40:53.947834+00:00',
+    last_changed: '2024-01-01T12:00:00.123456+00:00',
+    last_updated: '2024-01-01T12:00:00.123456+00:00',
     context: {
       id: 'id-5',
       parent_id: null,
@@ -182,17 +182,17 @@ const exampleStates = [
     },
   },
   {
-    entity_id: 'sensor.office_sensor_temperature',
+    entity_id: 'sensor.study_temperature',
     state: '21.2',
     attributes: {
       state_class: 'measurement',
       temperature_valid: true,
       unit_of_measurement: '°C',
       device_class: 'temperature',
-      friendly_name: 'Office Sensor Temperature',
+      friendly_name: 'Study Temperature',
     },
-    last_changed: '2023-09-30T18:27:38.204853+00:00',
-    last_updated: '2023-09-30T18:27:38.204853+00:00',
+    last_changed: '2024-01-01T12:00:00.123456+00:00',
+    last_updated: '2024-01-01T12:00:00.123456+00:00',
     context: {
       id: 'id-6',
       parent_id: null,
@@ -200,17 +200,17 @@ const exampleStates = [
     },
   },
   {
-    entity_id: 'sensor.garden_temperature',
+    entity_id: 'sensor.outdoor_temperature',
     state: '16.0',
     attributes: {
       state_class: 'measurement',
-      min_entity_id: 'sensor.pagoda_sensor_temperature',
+      min_entity_id: 'sensor.north_wall_temperature',
       unit_of_measurement: '°C',
       icon: 'mdi:thermometer',
-      friendly_name: 'Garden temperature',
+      friendly_name: 'Outdoor temperature',
     },
-    last_changed: '2023-09-30T18:39:27.328391+00:00',
-    last_updated: '2023-09-30T18:39:27.328391+00:00',
+    last_changed: '2024-01-01T12:00:00.123456+00:00',
+    last_updated: '2024-01-01T12:00:00.123456+00:00',
     context: {
       id: 'id-7',
       parent_id: null,

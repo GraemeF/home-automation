@@ -267,7 +267,7 @@ describe('getTrvActions pipeline', () => {
   });
 
   it('should generate action when desired temp differs from current', async () => {
-    const trvId = decodeTrvId('climate.lounge_radiator');
+    const trvId = decodeTrvId('climate.living_room_trv');
 
     const trvIds$ = new Subject<readonly ClimateEntityId[]>();
     const trvDesiredTargetTemperatures$ =
@@ -303,7 +303,7 @@ describe('getTrvActions pipeline', () => {
   });
 
   it('should NOT generate action when desired temp equals current', async () => {
-    const trvId = decodeTrvId('climate.lounge_radiator');
+    const trvId = decodeTrvId('climate.living_room_trv');
 
     const trvIds$ = new Subject<readonly ClimateEntityId[]>();
     const trvDesiredTargetTemperatures$ =
@@ -343,7 +343,7 @@ describe('getTrvActions pipeline', () => {
   });
 
   it('should block if trvScheduledTargetTemperatures never emits', async () => {
-    const trvId = decodeTrvId('climate.lounge_radiator');
+    const trvId = decodeTrvId('climate.living_room_trv');
 
     const trvIds$ = new Subject<readonly ClimateEntityId[]>();
     const trvDesiredTargetTemperatures$ =
@@ -385,8 +385,8 @@ describe('getTrvActions pipeline', () => {
   });
 
   it('should handle multiple TRVs independently - one blocked should not block another', async () => {
-    const trv1 = decodeTrvId('climate.lounge_radiator');
-    const trv2 = decodeTrvId('climate.kitchen_radiator');
+    const trv1 = decodeTrvId('climate.living_room_trv');
+    const trv2 = decodeTrvId('climate.dining_room_trv');
 
     const trvIds$ = new Subject<readonly ClimateEntityId[]>();
     const trvDesiredTargetTemperatures$ =
@@ -428,8 +428,8 @@ describe('getTrvActions pipeline', () => {
   });
 
   it('should emit action for TRV2 when its scheduled temp arrives late', async () => {
-    const trv1 = decodeTrvId('climate.lounge_radiator');
-    const trv2 = decodeTrvId('climate.kitchen_radiator');
+    const trv1 = decodeTrvId('climate.living_room_trv');
+    const trv2 = decodeTrvId('climate.dining_room_trv');
 
     const trvIds$ = new Subject<readonly ClimateEntityId[]>();
     const trvDesiredTargetTemperatures$ =

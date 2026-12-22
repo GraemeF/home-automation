@@ -4,7 +4,12 @@
 /coverage
 .svelte-kit/
 
-.beads/
+# Local tool directories, other than the ones git tracks
+/.*/
+!/.changeset/
+!/.github/
+!/.husky/
+!/.vscode/
 
 # Changeset-generated files
 .changeset/pre.json
