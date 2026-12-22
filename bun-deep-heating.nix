@@ -37,9 +37,9 @@
     url = "https://registry.npmjs.org/@changesets/changelog-git/-/changelog-git-0.2.1.tgz";
     hash = "sha512-x/xEleCFLH28c3bQeQIyeZf8lFXyDFVn1SgcBiR2Tw/r4IAWlk1fzxCEZ6NxQAjF2Nwtczoen3OA2qR+UawQ8Q==";
   };
-  "@changesets/changelog-github@0.5.2" = fetchurl {
-    url = "https://registry.npmjs.org/@changesets/changelog-github/-/changelog-github-0.5.2.tgz";
-    hash = "sha512-HeGeDl8HaIGj9fQHo/tv5XKQ2SNEi9+9yl1Bss1jttPqeiASRXhfi0A2wv8yFKCp07kR1gpOI5ge6+CWNm1jPw==";
+  "@changesets/changelog-github@0.7.0" = fetchurl {
+    url = "https://registry.npmjs.org/@changesets/changelog-github/-/changelog-github-0.7.0.tgz";
+    hash = "sha512-rBsbRvc4TVn+FvFnOVM3LxlFJfTXXCp8gfVJ+0BubxWNSVnLuAzowi5j+IEraLLP52w8AAs9QfKbPS3MMiXQJA==";
   };
   "@changesets/cli@2.29.8" = fetchurl {
     url = "https://registry.npmjs.org/@changesets/cli/-/cli-2.29.8.tgz";
@@ -57,9 +57,9 @@
     url = "https://registry.npmjs.org/@changesets/get-dependents-graph/-/get-dependents-graph-2.1.3.tgz";
     hash = "sha512-gphr+v0mv2I3Oxt19VdWRRUxq3sseyUpX9DaHpTUmLj92Y10AGy+XOtV+kbM6L/fDcpx7/ISDFK6T8A/P3lOdQ==";
   };
-  "@changesets/get-github-info@0.7.0" = fetchurl {
-    url = "https://registry.npmjs.org/@changesets/get-github-info/-/get-github-info-0.7.0.tgz";
-    hash = "sha512-+i67Bmhfj9V4KfDeS1+Tz3iF32btKZB2AAx+cYMqDSRFP7r3/ZdGbjCo+c6qkyViN9ygDuBjzageuPGJtKGe5A==";
+  "@changesets/get-github-info@0.8.0" = fetchurl {
+    url = "https://registry.npmjs.org/@changesets/get-github-info/-/get-github-info-0.8.0.tgz";
+    hash = "sha512-cRnC+xdF0JIik7coko3iUP9qbnfi1iJQ3sAa6dE+Tx3+ET8bjFEm63PA4WEohgjYcmsOikPHWzPsMWWiZmntOQ==";
   };
   "@changesets/get-release-plan@4.0.14" = fetchurl {
     url = "https://registry.npmjs.org/@changesets/get-release-plan/-/get-release-plan-4.0.14.tgz";
