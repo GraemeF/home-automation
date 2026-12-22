@@ -4,7 +4,6 @@ import type {
   HeatingScheduleEntry,
 } from './deep-heating-types';
 import { DaySchedule, WeekSchedule } from './schedule-types';
-import { Temperature } from './temperature';
 
 function toStartOfDay(
   day: string,
@@ -29,12 +28,6 @@ const byStart = (a: HeatingScheduleEntry, b: HeatingScheduleEntry) =>
       ? 1
       : 0;
 
-type SlotEntry = readonly [string, Temperature];
-
-function getSlotEntries(slots: DaySchedule): ReadonlyArray<SlotEntry> {
-  return Object.entries(slots) as ReadonlyArray<SlotEntry>;
-}
-
 export const toHeatingSchedule = (
   schedule: WeekSchedule,
   now: DateTime,
@@ -44,16 +37,14 @@ export const toHeatingSchedule = (
     readonly [string, DaySchedule]
   >;
 
-  const futureSlots = scheduleEntries.flatMap(([dayName, slots]) => {
-    const slotEntries = getSlotEntries(slots);
-
-    return slotEntries.map(([start, target]) => ({
+  const futureSlots = scheduleEntries.flatMap(([dayName, slots]) =>
+    Object.entries(slots).map(([start, target]) => ({
       start: toStartOfDay(dayName, today, Duration.fromISOTime(start), now)
         .plus(Duration.fromISOTime(start))
         .toJSDate(),
       targetTemperature: target,
-    }));
-  });
+    })),
+  );
   const futureSlotsSorted = [...futureSlots].sort(byStart);
 
   const currentSlot = futureSlotsSorted[futureSlotsSorted.length - 1];
