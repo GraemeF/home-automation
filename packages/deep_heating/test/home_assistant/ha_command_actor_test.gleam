@@ -430,7 +430,7 @@ pub fn shutdown_cancels_multiple_pending_timers_test() {
 }
 
 // =============================================================================
-// True Debounce Timer Reset Tests (dh-33jq.71.7.2)
+// True Debounce Timer Reset Tests
 // =============================================================================
 
 pub fn trv_debounce_resets_timer_on_new_command_test() {

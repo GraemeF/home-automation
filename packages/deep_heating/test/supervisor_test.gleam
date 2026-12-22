@@ -348,11 +348,10 @@ pub fn supervisor_accepts_timer_deps_config_test() {
 }
 
 // =============================================================================
-// Graceful shutdown tests (dh-33jq.66)
+// Graceful shutdown tests
 //
 // shutdown properly terminates ALL actors started by
 // start, not just the OTP-supervised ones.
-// This was fixed as part of dh-33jq.76.
 // =============================================================================
 
 pub fn shutdown_terminates_otp_supervisor_test() {
@@ -385,7 +384,6 @@ pub fn shutdown_terminates_otp_supervisor_test() {
 
 pub fn shutdown_terminates_all_actors_test() {
   // All actors should be properly terminated when shutdown is called.
-  // This verifies the fix for dh-33jq.76.
   let ha_client = home_assistant.HaClient("http://localhost:8123", "test-token")
   let home_config = make_test_home_config()
   let poller_config = create_test_poller_config()
@@ -480,7 +478,7 @@ pub fn shutdown_allows_restart_with_same_names_test() {
 }
 
 // =============================================================================
-// Dry-run mode tests (dh-33jq.85)
+// Dry-run mode tests
 // =============================================================================
 
 pub fn supervisor_starts_in_dry_run_mode_test() {

@@ -91,7 +91,6 @@ fn make_test_schedule() -> schedule.WeekSchedule {
 // =============================================================================
 
 pub fn room_actor_broadcasts_initial_state_to_aggregator_on_startup_test() {
-  // Bug: dh-33jq.68
   // RoomActor should broadcast its initial state to the StateAggregator
   // immediately after starting, so the UI has state without waiting for
   // the first HA poll.

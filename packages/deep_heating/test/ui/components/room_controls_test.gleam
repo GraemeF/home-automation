@@ -108,7 +108,7 @@ pub fn always_has_target_display_test() {
 }
 
 // =============================================================================
-// Delta Calculation Tests - Bug dh-jvf4
+// Delta Calculation Tests
 // These test that the delta sent by buttons is always +/-step (0.5).
 // =============================================================================
 

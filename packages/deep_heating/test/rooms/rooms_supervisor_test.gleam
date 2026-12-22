@@ -734,7 +734,7 @@ pub fn room_supervisor_registers_room_actor_with_house_mode_actor_test() {
 }
 
 // =============================================================================
-// Sensor-Only Room Tests (dh-yosk)
+// Sensor-Only Room Tests
 // =============================================================================
 
 fn make_sensor_only_room_config() -> RoomConfig {

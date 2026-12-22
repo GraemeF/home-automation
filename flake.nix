@@ -3,15 +3,9 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-
-    # beads: Git-based issue tracker designed for AI coding workflows
-    beads = {
-      url = "github:steveyegge/beads/v0.44.0";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
-  outputs = { self, nixpkgs, beads }:
+  outputs = { self, nixpkgs }:
     let
       # Multi-architecture support
       systems = nixpkgs.lib.systems.flakeExposed;
@@ -370,7 +364,6 @@ EOF
               pkgs.docker
               pkgs.pre-commit # Git hooks framework
               pkgs.curl       # For downloading CSS dependencies
-              beads.packages.${system}.default  # bd CLI for beads issue tracker
 
               # Gleam toolchain
               pkgs.gleam
