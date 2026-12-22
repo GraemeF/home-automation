@@ -92,7 +92,7 @@ fn create_test_poller_config() -> ha_poller_actor.PollerConfig {
   ha_poller_actor.PollerConfig(
     poll_interval_ms: 5000,
     heating_entity_id: heating_id,
-    sleep_button_entity_id: "input_button.goodnight",
+    sleep_button_entity_id: "input_button.bedtime",
     managed_trv_ids: set.new(),
     managed_sensor_ids: set.new(),
   )
@@ -122,7 +122,7 @@ fn make_test_home_config() -> HomeConfig {
   let assert Ok(trv_id) = entity_id.climate_entity_id("climate.lounge_trv")
   let assert Ok(sensor_id) = entity_id.sensor_entity_id("sensor.lounge_temp")
   let assert Ok(sleep_switch) =
-    entity_id.goodnight_entity_id("input_button.goodnight")
+    entity_id.goodnight_entity_id("input_button.bedtime")
   let assert Ok(heating_id) = entity_id.climate_entity_id("climate.heating")
 
   HomeConfig(

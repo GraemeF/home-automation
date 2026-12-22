@@ -431,7 +431,7 @@ pub fn room_decision_sends_command_to_trv_test() {
 
 pub fn rooms_supervisor_starts_all_rooms_test() {
   let assert Ok(sleep_switch) =
-    entity_id.goodnight_entity_id("input_button.goodnight")
+    entity_id.goodnight_entity_id("input_button.bedtime")
   let assert Ok(heating_id) = entity_id.climate_entity_id("climate.heating")
 
   let config =
@@ -574,7 +574,7 @@ pub fn room_supervisor_exposes_room_name_test() {
 
 pub fn rooms_supervisor_can_get_room_by_name_test() {
   let assert Ok(sleep_switch) =
-    entity_id.goodnight_entity_id("input_button.goodnight")
+    entity_id.goodnight_entity_id("input_button.bedtime")
   let assert Ok(heating_id) = entity_id.climate_entity_id("climate.heating")
 
   let config =
@@ -739,10 +739,10 @@ pub fn room_supervisor_registers_room_actor_with_house_mode_actor_test() {
 
 fn make_sensor_only_room_config() -> RoomConfig {
   // Room with a temperature sensor but no TRVs and no schedule
-  let assert Ok(sensor_id) = entity_id.sensor_entity_id("sensor.garden_temp")
+  let assert Ok(sensor_id) = entity_id.sensor_entity_id("sensor.porch_temp")
 
   RoomConfig(
-    name: "garden",
+    name: "porch",
     temperature_sensor_entity_id: Some(sensor_id),
     climate_entity_ids: [],
     schedule: None,
@@ -753,7 +753,7 @@ pub fn rooms_supervisor_starts_sensor_only_room_test() {
   // Sensor-only rooms (no schedule) should still have actors created
   // so they can track temperature and appear in the UI.
   let assert Ok(sleep_switch) =
-    entity_id.goodnight_entity_id("input_button.goodnight")
+    entity_id.goodnight_entity_id("input_button.bedtime")
   let assert Ok(heating_id) = entity_id.climate_entity_id("climate.heating")
 
   let config =
@@ -778,14 +778,14 @@ pub fn rooms_supervisor_starts_sensor_only_room_test() {
       room_send_after: timer.real_send_after,
     )
 
-  // Should have supervisors for both rooms (lounge with TRV AND garden with sensor only)
+  // Should have supervisors for both rooms (lounge with TRV AND porch with sensor only)
   let room_supervisors = rooms_supervisor.get_room_supervisors(rooms_sup)
   list.length(room_supervisors) |> should.equal(2)
 }
 
 pub fn sensor_only_room_can_be_found_by_name_test() {
   let assert Ok(sleep_switch) =
-    entity_id.goodnight_entity_id("input_button.goodnight")
+    entity_id.goodnight_entity_id("input_button.bedtime")
   let assert Ok(heating_id) = entity_id.climate_entity_id("climate.heating")
 
   let config =
@@ -811,13 +811,13 @@ pub fn sensor_only_room_can_be_found_by_name_test() {
     )
 
   // Should be able to find sensor-only room by name
-  let garden_result = rooms_supervisor.get_room_by_name(rooms_sup, "garden")
-  should.be_ok(garden_result)
+  let porch_result = rooms_supervisor.get_room_by_name(rooms_sup, "porch")
+  should.be_ok(porch_result)
 }
 
 pub fn sensor_only_room_tracks_temperature_test() {
   let assert Ok(sleep_switch) =
-    entity_id.goodnight_entity_id("input_button.goodnight")
+    entity_id.goodnight_entity_id("input_button.bedtime")
   let assert Ok(heating_id) = entity_id.climate_entity_id("climate.heating")
 
   let config =
@@ -842,10 +842,10 @@ pub fn sensor_only_room_tracks_temperature_test() {
       room_send_after: timer.real_send_after,
     )
 
-  // Get the garden room actor
-  let assert Ok(garden_sup) =
-    rooms_supervisor.get_room_by_name(rooms_sup, "garden")
-  let assert Ok(room_actor_ref) = rooms_supervisor.get_room_actor(garden_sup)
+  // Get the porch room actor
+  let assert Ok(porch_sup) =
+    rooms_supervisor.get_room_by_name(rooms_sup, "porch")
+  let assert Ok(room_actor_ref) = rooms_supervisor.get_room_actor(porch_sup)
 
   // Send temperature update
   let temp = temperature.temperature(18.5)
@@ -857,14 +857,14 @@ pub fn sensor_only_room_tracks_temperature_test() {
   process.send(room_actor_ref.subject, room_actor.GetState(reply))
   let assert Ok(state) = process.receive(reply, 1000)
 
-  state.name |> should.equal("garden")
+  state.name |> should.equal("porch")
   state.temperature |> should.equal(Some(temp))
   state.target_temperature |> should.equal(None)
 }
 
 pub fn sensor_only_room_has_no_trvs_test() {
   let assert Ok(sleep_switch) =
-    entity_id.goodnight_entity_id("input_button.goodnight")
+    entity_id.goodnight_entity_id("input_button.bedtime")
   let assert Ok(heating_id) = entity_id.climate_entity_id("climate.heating")
 
   let config =
@@ -889,11 +889,11 @@ pub fn sensor_only_room_has_no_trvs_test() {
       room_send_after: timer.real_send_after,
     )
 
-  // Get the garden room
-  let assert Ok(garden_sup) =
-    rooms_supervisor.get_room_by_name(rooms_sup, "garden")
+  // Get the porch room
+  let assert Ok(porch_sup) =
+    rooms_supervisor.get_room_by_name(rooms_sup, "porch")
 
   // Should have no TRV actors
-  let trv_refs = rooms_supervisor.get_trv_actors(garden_sup)
+  let trv_refs = rooms_supervisor.get_trv_actors(porch_sup)
   list.length(trv_refs) |> should.equal(0)
 }

@@ -96,7 +96,7 @@ schedules. A minimal one looks like this:
     {
       "name": "Kitchen",
       "temperatureSensorEntityId": "sensor.kitchen_temp",
-      "climateEntityIds": ["climate.kitchen_radiator"],
+      "climateEntityIds": ["climate.kitchen_trv"],
       "schedule": {
         "monday": { "07:00": 20.0, "22:00": 16.0 },
         "tuesday": { "07:00": 20.0 },
@@ -108,7 +108,7 @@ schedules. A minimal one looks like this:
       }
     }
   ],
-  "sleepSwitchId": "input_button.goodnight",
+  "sleepSwitchId": "input_button.bedtime",
   "heatingId": "climate.boiler"
 }
 ```

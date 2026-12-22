@@ -164,7 +164,7 @@ pub fn get_states_returns_configured_input_button_test() {
 
   fake_ha_server.set_input_button(
     server,
-    "input_button.goodnight",
+    "input_button.bedtime",
     "2026-01-03T22:30:00+00:00",
   )
 
@@ -173,7 +173,7 @@ pub fn get_states_returns_configured_input_button_test() {
 
   // Find the input_button state
   let assert Ok(state) =
-    client.find_input_button_state(json, "input_button.goodnight")
+    client.find_input_button_state(json, "input_button.bedtime")
 
   state |> should.equal("2026-01-03T22:30:00+00:00")
 

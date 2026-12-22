@@ -21,7 +21,7 @@ fn create_test_config() -> ha_poller_actor.PollerConfig {
   ha_poller_actor.PollerConfig(
     poll_interval_ms: 100,
     heating_entity_id: heating_id,
-    sleep_button_entity_id: "input_button.goodnight",
+    sleep_button_entity_id: "input_button.bedtime",
     managed_trv_ids: set.from_list([trv1, trv2]),
     managed_sensor_ids: set.new(),
   )
@@ -86,7 +86,7 @@ pub fn emits_polling_stopped_when_stop_polling_received_test() {
     ha_poller_actor.PollerConfig(
       poll_interval_ms: 10_000,
       heating_entity_id: heating_id,
-      sleep_button_entity_id: "input_button.goodnight",
+      sleep_button_entity_id: "input_button.bedtime",
       managed_trv_ids: set.new(),
       managed_sensor_ids: set.new(),
     )
@@ -143,7 +143,7 @@ pub fn schedules_first_poll_immediately_when_start_polling_received_test() {
     ha_poller_actor.PollerConfig(
       poll_interval_ms: 50,
       heating_entity_id: heating_id,
-      sleep_button_entity_id: "input_button.goodnight",
+      sleep_button_entity_id: "input_button.bedtime",
       managed_trv_ids: set.new(),
       managed_sensor_ids: set.new(),
     )
@@ -208,7 +208,7 @@ pub fn dispatches_trv_update_for_managed_trvs_test() {
     ha_poller_actor.PollerConfig(
       poll_interval_ms: 5000,
       heating_entity_id: trv1,
-      sleep_button_entity_id: "input_button.goodnight",
+      sleep_button_entity_id: "input_button.bedtime",
       managed_trv_ids: set.from_list([trv1]),
       managed_sensor_ids: set.new(),
     )
@@ -257,7 +257,7 @@ pub fn filters_unmanaged_trvs_test() {
     ha_poller_actor.PollerConfig(
       poll_interval_ms: 5000,
       heating_entity_id: managed_trv,
-      sleep_button_entity_id: "input_button.goodnight",
+      sleep_button_entity_id: "input_button.bedtime",
       // Only the managed TRV is in the set
       managed_trv_ids: set.from_list([managed_trv]),
       managed_sensor_ids: set.new(),
@@ -345,7 +345,7 @@ pub fn emits_sleep_button_pressed_when_state_changes_test() {
     ha_poller_actor.PollerConfig(
       poll_interval_ms: 5000,
       heating_entity_id: heating_id,
-      sleep_button_entity_id: "input_button.goodnight",
+      sleep_button_entity_id: "input_button.bedtime",
       managed_trv_ids: set.new(),
       managed_sensor_ids: set.new(),
     )
@@ -359,7 +359,7 @@ pub fn emits_sleep_button_pressed_when_state_changes_test() {
 
   // First poll with initial timestamp
   let mock_json_1 =
-    "[{\"entity_id\":\"input_button.goodnight\",\"state\":\"2026-01-03T10:00:00+00:00\",\"attributes\":{}}]"
+    "[{\"entity_id\":\"input_button.bedtime\",\"state\":\"2026-01-03T10:00:00+00:00\",\"attributes\":{}}]"
   process.send(started.data, ha_poller_actor.InjectMockResponse(mock_json_1))
   process.send(started.data, ha_poller_actor.PollNow)
 
@@ -368,7 +368,7 @@ pub fn emits_sleep_button_pressed_when_state_changes_test() {
 
   // Second poll with DIFFERENT timestamp (button was pressed)
   let mock_json_2 =
-    "[{\"entity_id\":\"input_button.goodnight\",\"state\":\"2026-01-03T10:05:00+00:00\",\"attributes\":{}}]"
+    "[{\"entity_id\":\"input_button.bedtime\",\"state\":\"2026-01-03T10:05:00+00:00\",\"attributes\":{}}]"
   process.send(started.data, ha_poller_actor.InjectMockResponse(mock_json_2))
   process.send(started.data, ha_poller_actor.PollNow)
 
@@ -398,7 +398,7 @@ pub fn does_not_emit_sleep_button_pressed_when_state_unchanged_test() {
     ha_poller_actor.PollerConfig(
       poll_interval_ms: 5000,
       heating_entity_id: heating_id,
-      sleep_button_entity_id: "input_button.goodnight",
+      sleep_button_entity_id: "input_button.bedtime",
       managed_trv_ids: set.new(),
       managed_sensor_ids: set.new(),
     )
@@ -412,7 +412,7 @@ pub fn does_not_emit_sleep_button_pressed_when_state_unchanged_test() {
 
   // First poll with initial timestamp
   let mock_json =
-    "[{\"entity_id\":\"input_button.goodnight\",\"state\":\"2026-01-03T10:00:00+00:00\",\"attributes\":{}}]"
+    "[{\"entity_id\":\"input_button.bedtime\",\"state\":\"2026-01-03T10:00:00+00:00\",\"attributes\":{}}]"
   process.send(started.data, ha_poller_actor.InjectMockResponse(mock_json))
   process.send(started.data, ha_poller_actor.PollNow)
 
@@ -448,7 +448,7 @@ pub fn does_not_emit_sleep_button_pressed_on_first_poll_test() {
     ha_poller_actor.PollerConfig(
       poll_interval_ms: 5000,
       heating_entity_id: heating_id,
-      sleep_button_entity_id: "input_button.goodnight",
+      sleep_button_entity_id: "input_button.bedtime",
       managed_trv_ids: set.new(),
       managed_sensor_ids: set.new(),
     )
@@ -462,7 +462,7 @@ pub fn does_not_emit_sleep_button_pressed_on_first_poll_test() {
 
   // First poll - should NOT emit SleepButtonPressed
   let mock_json =
-    "[{\"entity_id\":\"input_button.goodnight\",\"state\":\"2026-01-03T10:00:00+00:00\",\"attributes\":{}}]"
+    "[{\"entity_id\":\"input_button.bedtime\",\"state\":\"2026-01-03T10:00:00+00:00\",\"attributes\":{}}]"
   process.send(started.data, ha_poller_actor.InjectMockResponse(mock_json))
   process.send(started.data, ha_poller_actor.PollNow)
 
@@ -496,7 +496,7 @@ pub fn schedules_next_poll_with_backoff_after_failure_test() {
     ha_poller_actor.PollerConfig(
       poll_interval_ms: 100,
       heating_entity_id: heating_id,
-      sleep_button_entity_id: "input_button.goodnight",
+      sleep_button_entity_id: "input_button.bedtime",
       managed_trv_ids: set.new(),
       managed_sensor_ids: set.new(),
     )
@@ -542,7 +542,7 @@ pub fn resets_backoff_after_successful_poll_test() {
     ha_poller_actor.PollerConfig(
       poll_interval_ms: 100,
       heating_entity_id: heating_id,
-      sleep_button_entity_id: "input_button.goodnight",
+      sleep_button_entity_id: "input_button.bedtime",
       managed_trv_ids: set.new(),
       managed_sensor_ids: set.new(),
     )
@@ -596,7 +596,7 @@ pub fn caps_backoff_at_max_value_test() {
     ha_poller_actor.PollerConfig(
       poll_interval_ms: 30_000,
       heating_entity_id: heating_id,
-      sleep_button_entity_id: "input_button.goodnight",
+      sleep_button_entity_id: "input_button.bedtime",
       managed_trv_ids: set.new(),
       managed_sensor_ids: set.new(),
     )
@@ -664,7 +664,7 @@ pub fn dispatches_sensor_update_for_managed_sensors_test() {
     ha_poller_actor.PollerConfig(
       poll_interval_ms: 5000,
       heating_entity_id: heating_id,
-      sleep_button_entity_id: "input_button.goodnight",
+      sleep_button_entity_id: "input_button.bedtime",
       managed_trv_ids: set.new(),
       managed_sensor_ids: set.from_list([sensor1]),
     )
@@ -715,7 +715,7 @@ pub fn filters_unmanaged_sensors_test() {
     ha_poller_actor.PollerConfig(
       poll_interval_ms: 5000,
       heating_entity_id: heating_id,
-      sleep_button_entity_id: "input_button.goodnight",
+      sleep_button_entity_id: "input_button.bedtime",
       managed_trv_ids: set.new(),
       // Only the managed sensor is in the set
       managed_sensor_ids: set.from_list([managed_sensor]),
@@ -773,7 +773,7 @@ pub fn sensor_update_handles_unavailable_sensor_test() {
     ha_poller_actor.PollerConfig(
       poll_interval_ms: 5000,
       heating_entity_id: heating_id,
-      sleep_button_entity_id: "input_button.goodnight",
+      sleep_button_entity_id: "input_button.bedtime",
       managed_trv_ids: set.new(),
       managed_sensor_ids: set.from_list([sensor1]),
     )
@@ -824,7 +824,7 @@ pub fn dispatches_heating_status_changed_for_heating_entity_test() {
     ha_poller_actor.PollerConfig(
       poll_interval_ms: 5000,
       heating_entity_id: heating_entity,
-      sleep_button_entity_id: "input_button.goodnight",
+      sleep_button_entity_id: "input_button.bedtime",
       managed_trv_ids: set.new(),
       managed_sensor_ids: set.new(),
     )
@@ -870,7 +870,7 @@ pub fn heating_status_changed_emits_false_when_not_heating_test() {
     ha_poller_actor.PollerConfig(
       poll_interval_ms: 5000,
       heating_entity_id: heating_entity,
-      sleep_button_entity_id: "input_button.goodnight",
+      sleep_button_entity_id: "input_button.bedtime",
       managed_trv_ids: set.new(),
       managed_sensor_ids: set.new(),
     )

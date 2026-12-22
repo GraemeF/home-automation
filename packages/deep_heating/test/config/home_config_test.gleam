@@ -14,13 +14,13 @@ pub fn parse_minimal_config_test() {
     {
       \"rooms\": [
         {
-          \"name\": \"Living Area\",
+          \"name\": \"Living Room\",
           \"temperatureSensorEntityId\": null,
-          \"climateEntityIds\": [\"climate.lounge_radiator\"],
+          \"climateEntityIds\": [\"climate.living_room_trv\"],
           \"schedule\": null
         }
       ],
-      \"sleepSwitchId\": \"input_button.goodnight\",
+      \"sleepSwitchId\": \"input_button.bedtime\",
       \"heatingId\": \"climate.main\"
     }
   "
@@ -32,7 +32,7 @@ pub fn parse_minimal_config_test() {
 
   // Check top-level fields
   let assert Ok(expected_sleep_switch) =
-    entity_id.goodnight_entity_id("input_button.goodnight")
+    entity_id.goodnight_entity_id("input_button.bedtime")
   config.sleep_switch_id |> should.equal(expected_sleep_switch)
 
   let assert Ok(expected_heating_id) =
@@ -42,13 +42,13 @@ pub fn parse_minimal_config_test() {
   // Check room
   config.rooms |> should.not_equal([])
   let assert [room, ..] = config.rooms
-  room.name |> should.equal("Living Area")
+  room.name |> should.equal("Living Room")
   room.temperature_sensor_entity_id |> should.equal(None)
   room.schedule |> should.equal(None)
 
   // Check TRV entity IDs
   let assert Ok(expected_trv) =
-    entity_id.climate_entity_id("climate.lounge_radiator")
+    entity_id.climate_entity_id("climate.living_room_trv")
   room.climate_entity_ids |> should.equal([expected_trv])
 }
 
@@ -61,7 +61,7 @@ pub fn parse_full_config_test() {
         {
           \"name\": \"Kitchen\",
           \"temperatureSensorEntityId\": \"sensor.kitchen_temp\",
-          \"climateEntityIds\": [\"climate.kitchen_radiator\"],
+          \"climateEntityIds\": [\"climate.kitchen_trv\"],
           \"schedule\": {
             \"monday\": { \"07:00\": 20.0, \"22:00\": 16.0 },
             \"tuesday\": { \"07:00\": 20.0 },
@@ -119,9 +119,9 @@ pub fn parse_multiple_trvs_test() {
           \"name\": \"Main Floor\",
           \"temperatureSensorEntityId\": null,
           \"climateEntityIds\": [
-            \"climate.lounge_radiator\",
-            \"climate.kitchen_radiator\",
-            \"climate.hall_radiator\"
+            \"climate.living_room_trv\",
+            \"climate.kitchen_trv\",
+            \"climate.landing_trv\"
           ],
           \"schedule\": null
         }
@@ -138,9 +138,9 @@ pub fn parse_multiple_trvs_test() {
   let assert [room, ..] = config.rooms
   room.climate_entity_ids
   |> should.equal([
-    entity_id.climate_entity_id("climate.lounge_radiator") |> should.be_ok,
-    entity_id.climate_entity_id("climate.kitchen_radiator") |> should.be_ok,
-    entity_id.climate_entity_id("climate.hall_radiator") |> should.be_ok,
+    entity_id.climate_entity_id("climate.living_room_trv") |> should.be_ok,
+    entity_id.climate_entity_id("climate.kitchen_trv") |> should.be_ok,
+    entity_id.climate_entity_id("climate.landing_trv") |> should.be_ok,
   ])
 }
 
@@ -163,7 +163,7 @@ pub fn parse_invalid_climate_entity_id_test() {
           \"schedule\": null
         }
       ],
-      \"sleepSwitchId\": \"input_button.goodnight\",
+      \"sleepSwitchId\": \"input_button.bedtime\",
       \"heatingId\": \"climate.main\"
     }
   "
@@ -185,7 +185,7 @@ pub fn parse_invalid_sensor_entity_id_test() {
           \"schedule\": null
         }
       ],
-      \"sleepSwitchId\": \"input_button.goodnight\",
+      \"sleepSwitchId\": \"input_button.bedtime\",
       \"heatingId\": \"climate.main\"
     }
   "
@@ -208,7 +208,7 @@ const test_config_json = "
       \"schedule\": null
     }
   ],
-  \"sleepSwitchId\": \"input_button.goodnight\",
+  \"sleepSwitchId\": \"input_button.bedtime\",
   \"heatingId\": \"climate.main\"
 }
 "
