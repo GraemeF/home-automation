@@ -25,7 +25,7 @@
           lastModified = builtins.toString (self.lastModified or 1);
 
           # Paths to exclude from source filtering (build outputs, metadata, etc.)
-          excludedPathPrefixes = [ "node_modules" ".git" "result" ".beads" ];
+          excludedPathPrefixes = [ "node_modules" ".git" "result" ];
           excludedFileNames = [ ".turbo" ];
 
           # Filtered source - exclude build outputs and metadata

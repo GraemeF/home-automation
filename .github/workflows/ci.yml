@@ -15,51 +15,11 @@ env:
   PRISMA_HIDE_UPDATE_MESSAGE: 'true'
 
 jobs:
-  check-changes:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      should_build: ${{ steps.filter.outputs.should_build }}
-    steps:
-      - name: Checkout [main]
-        if: github.event_name != 'pull_request'
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-        with:
-          fetch-depth: 0
-      - name: Checkout [pr]
-        if: github.event_name == 'pull_request'
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-        with:
-          ref: ${{ github.event.pull_request.head.ref }}
-          fetch-depth: 0
-
-      - name: Check for non-beads changes
-        id: filter
-        run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            BASE_SHA="${{ github.event.pull_request.base.sha }}"
-          else
-            BASE_SHA="${{ github.event.before }}"
-          fi
-
-          # Get changed files, excluding .beads/
-          NON_BEADS_CHANGES=$(git diff --name-only "$BASE_SHA" HEAD | grep -v '^\.beads/' || true)
-
-          if [ -z "$NON_BEADS_CHANGES" ]; then
-            echo "Only .beads/ changes detected, skipping build"
-            echo "should_build=false" >> $GITHUB_OUTPUT
-          else
-            echo "Non-beads changes detected:"
-            echo "$NON_BEADS_CHANGES"
-            echo "should_build=true" >> $GITHUB_OUTPUT
-          fi
-
   validate-nix:
     name: Validate bun.nix files
-    needs: check-changes
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: github.head_ref != 'changeset-release/main' && needs.check-changes.outputs.should_build == 'true'
+    if: github.head_ref != 'changeset-release/main'
     steps:
       - name: Checkout [main]
         if: github.event_name != 'pull_request'
@@ -123,10 +83,10 @@ jobs:
           echo "✅ bun-deep-heating.nix is in sync"
 
   build:
-    needs: [check-changes, validate-nix]
+    needs: [validate-nix]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    if: github.head_ref != 'changeset-release/main' && needs.check-changes.outputs.should_build == 'true'
+    if: github.head_ref != 'changeset-release/main'
     steps:
       - name: Checkout [main]
         if: github.event_name != 'pull_request'
@@ -173,12 +133,10 @@ jobs:
           retention-days: 7
 
   update-snapshots:
-    needs: [check-changes]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     if: |
       github.head_ref != 'changeset-release/main' &&
-      needs.check-changes.outputs.should_build == 'true' &&
       contains(github.event.pull_request.labels.*.name, 'update-snapshots')
     steps:
       - name: Checkout [pr]
