@@ -843,9 +843,9 @@
     url = "https://registry.npmjs.org/cssesc/-/cssesc-3.0.0.tgz";
     hash = "sha512-/Tb/JcjK111nNScGob5MNtsntNM1aCNUDipB/TkwZFhyDrrE47SOx/18wF2bbjgc3ZzCSKW1T5nt5EbFoAz/Vg==";
   };
-  "daisyui@5.5.14" = fetchurl {
-    url = "https://registry.npmjs.org/daisyui/-/daisyui-5.5.14.tgz";
-    hash = "sha512-L47rvw7I7hK68TA97VB8Ee0woHew+/ohR6Lx6Ah/krfISOqcG4My7poNpX5Mo5/ytMxiR40fEaz6njzDi7cuSg==";
+  "daisyui@5.8.3" = fetchurl {
+    url = "https://registry.npmjs.org/daisyui/-/daisyui-5.8.3.tgz";
+    hash = "sha512-BCMsfKOgxxYWt4tYezGkn9VR/4IUqtnPFRSBvBjavI3n8sfk2t0CE1oGk4yQJSsd5x6beT1oGZt/WUvVeEP40g==";
   };
   "dataloader@1.4.0" = fetchurl {
     url = "https://registry.npmjs.org/dataloader/-/dataloader-1.4.0.tgz";
