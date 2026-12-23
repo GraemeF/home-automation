@@ -39,7 +39,7 @@
     "@typescript-eslint/eslint-plugin": "8.76.0",
     "@typescript-eslint/parser": "8.76.0",
     "bun-types": "1.4.5",
-    "daisyui": "5.5.14",
+    "daisyui": "5.8.3",
     "eslint": "9.39.5",
     "eslint-config-prettier": "10.1.8",
     "eslint-plugin-compat": "6.0.2",
