@@ -18,9 +18,7 @@ import {
   MinimumTrvTargetTemperature,
 } from '../trvs/trvDecisionPoints';
 
-export class MismatchedRoomNames extends Data.TaggedError(
-  'MismatchedRoomNames',
-)<{
+class MismatchedRoomNames extends Data.TaggedError('MismatchedRoomNames')<{
   readonly scheduledRoomName: string;
   readonly adjustmentRoomName: string;
 }> {}
