@@ -45,7 +45,7 @@
     "eslint-plugin-compat": "6.2.1",
     "eslint-plugin-functional": "9.0.5",
     "eslint-plugin-svelte": "3.24.1",
-    "eslint-plugin-unused-imports": "4.3.0",
+    "eslint-plugin-unused-imports": "4.4.1",
     "husky": "9.1.7",
     "knip": "5.78.0",
     "postcss": "8.5.35",
