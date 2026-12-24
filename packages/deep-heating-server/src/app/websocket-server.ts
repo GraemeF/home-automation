@@ -297,20 +297,18 @@ const initializeServerWithWebSocket = (
     Effect.tap((server) =>
       Ref.update(serverStateRef, (state) => ({ ...state, server })),
     ),
-    Effect.map(
-      (server): WebSocketServer => ({
-        roomAdjustments$: roomAdjustmentSubject.asObservable(),
+    Effect.map((server): WebSocketServer => ({
+      roomAdjustments$: roomAdjustmentSubject.asObservable(),
 
-        broadcast: (state: Readonly<DeepHeatingState>) =>
-          broadcastStateToClients(serverStateRef, currentStateRef, state),
+      broadcast: (state: Readonly<DeepHeatingState>) =>
+        broadcastStateToClients(serverStateRef, currentStateRef, state),
 
-        shutdown: shutdownServerAndCleanup(
-          server,
-          serverStateRef,
-          roomAdjustmentSubject,
-        ),
-      }),
-    ),
+      shutdown: shutdownServerAndCleanup(
+        server,
+        serverStateRef,
+        roomAdjustmentSubject,
+      ),
+    })),
   );
 
 export const createAndStartWebSocketServer = (

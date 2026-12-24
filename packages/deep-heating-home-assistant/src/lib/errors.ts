@@ -41,6 +41,4 @@ export class SetHvacModeError extends Data.TaggedError('SetHvacModeError')<{
  * Union type for all Home Assistant errors
  */
 export type HomeAssistantError =
-  | HomeAssistantConnectionError
-  | SetTemperatureError
-  | SetHvacModeError;
+  HomeAssistantConnectionError | SetTemperatureError | SetHvacModeError;
