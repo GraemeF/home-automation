@@ -41,7 +41,7 @@
     "bun-types": "1.5.0",
     "daisyui": "5.8.3",
     "eslint": "9.39.5",
-    "eslint-config-prettier": "10.1.8",
+    "eslint-config-prettier": "10.2.0",
     "eslint-plugin-compat": "6.0.2",
     "eslint-plugin-functional": "9.0.5",
     "eslint-plugin-svelte": "3.13.1",
