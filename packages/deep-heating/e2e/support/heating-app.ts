@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 import type { ReturnTime } from './return-time';
 
-export class TestError extends Error {
+class TestError extends Error {
   readonly _tag = 'TestError';
 }
 
@@ -11,7 +11,7 @@ interface PopOutConfig {
   readonly popOutTemperature: number;
 }
 
-export const PopOutConfig = Context.GenericTag<PopOutConfig>('PopOutConfig');
+const PopOutConfig = Context.GenericTag<PopOutConfig>('PopOutConfig');
 
 export const TestConfigLayer = (
   config: PopOutConfig,

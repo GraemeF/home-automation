@@ -24,7 +24,7 @@ import { TrvDesiredTargetTemperature } from './trvDesiredTargetTemperatures';
 
 const log = debug('deep-heating:trv-actions');
 
-export class MismatchedClimateEntityIds extends Data.TaggedError(
+class MismatchedClimateEntityIds extends Data.TaggedError(
   'MismatchedClimateEntityIds',
 )<{
   readonly desiredId: ClimateEntityId;

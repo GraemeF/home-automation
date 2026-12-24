@@ -76,6 +76,21 @@
                 -e '/^  "workspaces": {/,/^  },/{/^  },/r overrides.txt' -e '}' \
                 $out/bun.lock
 
+              # turbo can drop a nested package from the lockfile but keep the
+              # packages nested under it. bun refuses a frozen install from that.
+              echo "Removing lockfile entries whose parent turbo dropped..."
+              awk '
+                match($0, /^    "[^"]+": \[/) { key = substr($0, 6, RLENGTH - 9) }
+                NR == FNR { if (RSTART) packages[key]; next }
+                RSTART {
+                  parent = key
+                  while (sub(/\/(@[^\/]+\/)?[^\/]+$/, "", parent) && parent !~ /^@[^\/]+$/)
+                    if (!(parent in packages)) next
+                }
+                { print }
+              ' $out/bun.lock $out/bun.lock > bun.lock.complete
+              mv bun.lock.complete $out/bun.lock
+
               # Copy root config files not included by turbo prune
               echo "Copying root config files..."
               cp tsconfig.base.json $out/ || true
