@@ -66,31 +66,6 @@
               echo "Copying pruned bun.lock from turbo prune output..."
               cp pruned/bun.lock $out/
 
-              # turbo before 2.8.18 omits some or all overrides from the lockfile it
-              # writes. bun then sees a lockfile that disagrees with package.json
-              # and resolves every dependency again, which needs network access.
-              echo "Copying overrides from the full bun.lock..."
-              sed -n '/^  "overrides": {/,/^  }/p' bun.lock > overrides.txt
-              sed -i \
-                -e '/^  "overrides": {/,/^  }/d' \
-                -e '/^  "workspaces": {/,/^  },/{/^  },/r overrides.txt' -e '}' \
-                $out/bun.lock
-
-              # turbo can drop a nested package from the lockfile but keep the
-              # packages nested under it. bun refuses a frozen install from that.
-              echo "Removing lockfile entries whose parent turbo dropped..."
-              awk '
-                match($0, /^    "[^"]+": \[/) { key = substr($0, 6, RLENGTH - 9) }
-                NR == FNR { if (RSTART) packages[key]; next }
-                RSTART {
-                  parent = key
-                  while (sub(/\/(@[^\/]+\/)?[^\/]+$/, "", parent) && parent !~ /^@[^\/]+$/)
-                    if (!(parent in packages)) next
-                }
-                { print }
-              ' $out/bun.lock $out/bun.lock > bun.lock.complete
-              mv bun.lock.complete $out/bun.lock
-
               # Copy root config files not included by turbo prune
               echo "Copying root config files..."
               cp tsconfig.base.json $out/ || true
@@ -410,7 +385,7 @@ ${mkS6RunScript def}RUNSCRIPT
           # DOCKER IMAGE (Linux only)
           # =========================
           # Combined image with nginx, server, web, and s6 supervision
-          dockerImage = if pkgs.stdenv.isLinux then pkgs.dockerTools.buildLayeredImage {
+          dockerImage = if pkgs.stdenv.hostPlatform.isLinux then pkgs.dockerTools.buildLayeredImage {
             name = "deep-heating";
             tag = "nix-build";
 
@@ -450,7 +425,7 @@ ${mkS6RunScript def}RUNSCRIPT
         in
         {
           inherit prunedWorkspace bunDepsWeb bunDepsDeepHeating bunDepsFull validateDeps generateBunNix generateBunNixDeepHeating deep-heating-web deep-heating;
-        } // pkgs.lib.optionalAttrs pkgs.stdenv.isLinux {
+        } // pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
           # Linux-only packages
           inherit s6Services nginxConfig containerInit dockerImage;
         }

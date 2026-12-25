@@ -60,23 +60,18 @@ jobs:
       - name: Validate bun-deep-heating.nix is in sync
         if: steps.changes.outputs.lockfile_changed == 'true'
         run: |
-          echo "Pruning workspace with turbo..."
-          nix develop --command bunx turbo prune deep-heating-server @home-automation/deep-heating-web --docker --out-dir=pruned
-
-          echo "Generating fresh bun-deep-heating.nix from pruned lockfile..."
-          nix develop --command bun2nix \
-            --lock-file pruned/bun.lock \
-            --output-file pruned/bun-deep-heating.nix
+          echo "Generating fresh bun-deep-heating.nix from the pruned lockfile..."
+          fresh="$(nix build --no-link --print-out-paths .#generateBunNixDeepHeating)/bun-deep-heating.nix"
 
           echo "Comparing with committed file..."
-          if ! diff -q bun-deep-heating.nix pruned/bun-deep-heating.nix > /dev/null 2>&1; then
+          if ! diff -q bun-deep-heating.nix "$fresh" > /dev/null 2>&1; then
             echo "❌ bun-deep-heating.nix is out of sync with the pruned lockfile!"
             echo ""
             echo "To fix, run:"
-            echo "  nix develop --command bash -c 'turbo prune deep-heating-server @home-automation/deep-heating-web --docker --out-dir=pruned && bun2nix --lock-file pruned/bun.lock --output-file bun-deep-heating.nix'"
+            echo "  nix build .#generateBunNixDeepHeating && install -m 644 result/bun-deep-heating.nix ."
             echo ""
             echo "Diff:"
-            diff bun-deep-heating.nix pruned/bun-deep-heating.nix || true
+            diff bun-deep-heating.nix "$fresh" || true
             exit 1
           fi
 
