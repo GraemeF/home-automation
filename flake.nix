@@ -5,7 +5,7 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
     bun2nix = {
-      url = "github:nix-community/bun2nix/29d2c26c269b2bc7d8885c6a2fc90ec0fc86ec40";
+      url = "github:nix-community/bun2nix/0f2a1f0b6f42cebe3b149bf62d38754c5e0e9729";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
