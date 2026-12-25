@@ -120,7 +120,8 @@ generated from a pruned copy of `bun.lock`. CI fails a pull request that
 changes `bun.lock` or a package's `package.json` without regenerating it:
 
 ```console
-$ nix develop --command bash -c 'bunx turbo prune deep-heating-server @home-automation/deep-heating-web --docker --out-dir=pruned && bun2nix --lock-file pruned/bun.lock --output-file bun-deep-heating.nix'
+$ nix build .#generateBunNixDeepHeating
+$ install -m 644 result/bun-deep-heating.nix .
 ```
 
 ## Keeping real homes out of the repository
