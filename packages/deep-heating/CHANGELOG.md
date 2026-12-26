@@ -1,5 +1,21 @@
 # @home-automation/deep-heating
 
+## 0.1.5
+
+### Patch Changes
+
+- [#1392](https://github.com/GraemeF/home-automation/pull/1392) [`6de09d4`](https://github.com/GraemeF/home-automation/commit/6de09d49d652388882363c07f8975ac5f6612560) Thanks [@GraemeF](https://github.com/GraemeF)! - Update the image's Bun, nginx, s6 and OpenSSL to current releases, with their security fixes
+
+- [#1350](https://github.com/GraemeF/home-automation/pull/1350) [`c34fd23`](https://github.com/GraemeF/home-automation/commit/c34fd23349799676b8c4f349571952981f0bcf15) Thanks [@GraemeF](https://github.com/GraemeF)! - Update zod and source-map-js to releases that fix their published security advisories
+
+- [#1360](https://github.com/GraemeF/home-automation/pull/1360) [`dfd7ed6`](https://github.com/GraemeF/home-automation/commit/dfd7ed68cb935ce9f450fc1a4c362da8802a8247) Thanks [@GraemeF](https://github.com/GraemeF)! - Update effect, cross-spawn and ws to releases that fix their published security advisories
+
+- [#1362](https://github.com/GraemeF/home-automation/pull/1362) [`9e188fe`](https://github.com/GraemeF/home-automation/commit/9e188feb5f253d03c1b5ed7e2e335ce05767f878) Thanks [@GraemeF](https://github.com/GraemeF)! - Move the web app to SvelteKit 3 and Vite 8, clearing a denial of service advisory against SvelteKit
+
+- Updated dependencies [[`9e188fe`](https://github.com/GraemeF/home-automation/commit/9e188feb5f253d03c1b5ed7e2e335ce05767f878), [`4004e7c`](https://github.com/GraemeF/home-automation/commit/4004e7cee1374955bb54c2c116f78031a49c773f)]:
+  - @home-automation/deep-heating-web@0.2.3
+  - deep-heating-server@0.1.5
+
 ## 0.1.4
 
 ### Internal
