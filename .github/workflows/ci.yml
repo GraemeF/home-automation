@@ -110,7 +110,7 @@ jobs:
         run: nix develop --command bunx turbo e2e --filter=@home-automation/deep-heating
 
       - name: Post E2E test summary
-        uses: daun/playwright-report-summary@1229105480a2a4bdd91598d8a146fbab41343fce # v3.11.0
+        uses: daun/playwright-report-summary@5359ae22f265fd2dfdb7744a0cc6614c5c3abde6 # v4.1.1
         if: always()
         with:
           report-file: packages/deep-heating/playwright-results.json
