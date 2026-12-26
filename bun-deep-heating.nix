@@ -1760,9 +1760,9 @@
     url = "https://registry.npmjs.org/svelte-preprocess/-/svelte-preprocess-6.0.6.tgz";
     hash = "sha512-LPHkzQFTATAgUG954hJmNYrfG1Yt6jV8pR4QAx1fCK2ATZKbedopInM4htHw/Aow+x37spXSAKSKRWubVBGvtQ==";
   };
-  "svelte@5.62.0" = fetchurl {
-    url = "https://registry.npmjs.org/svelte/-/svelte-5.62.0.tgz";
-    hash = "sha512-L1nb+G4M1A5+1K6SPoCyTlW7wXLnt8TtwZQ9s2bUFetWw1ydMzMFpjeQNuGPetUfkV54c4z9IBw1Yf/2ZrvIzA==";
+  "svelte@5.63.0" = fetchurl {
+    url = "https://registry.npmjs.org/svelte/-/svelte-5.63.0.tgz";
+    hash = "sha512-tCXMsu5zRW6DY8VEoHUhC+FQrrq9zNWW0/TijEaP4RJVYildSl2M5MwWtYyE+NPBS45/sI571jeT6OGDH5Ts5Q==";
   };
   "tailwindcss@4.3.5" = fetchurl {
     url = "https://registry.npmjs.org/tailwindcss/-/tailwindcss-4.3.5.tgz";
