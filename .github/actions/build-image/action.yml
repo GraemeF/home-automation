@@ -12,7 +12,7 @@ runs:
     # Multi-user mode enables the sandbox, which bun2nix derivations need.
     # Single-user Nix on GitHub's runners has no sandbox, and the build hangs.
     - name: Install Nix
-      uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+      uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
       with:
         github_access_token: ${{ inputs.github-token }}
         extra_nix_config: |
