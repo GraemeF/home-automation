@@ -43,63 +43,22 @@ jobs:
 
       - name: Create Release Pull Request or Build Docker
         id: changesets
-        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
-          version: nix develop --command bun run version
-          commit: 'chore: version packages'
-          title: 'chore: version packages'
-          commitMode: 'github-api'
-        env:
-          GITHUB_TOKEN: ${{ steps.github-app-token.outputs.token }}
-
-      # Workaround for changesets/action github-api mode not deleting changeset files
-      # (upstream bug: https://github.com/changesets/action/issues/510)
-      # Uses Git Data API to create verified commits
-      - name: Delete consumed changeset files
-        if: steps.changesets.outputs.pullRequestNumber
-        env:
-          GH_TOKEN: ${{ steps.github-app-token.outputs.token }}
-        run: |
-          BRANCH="changeset-release/main"
-          REPO="${{ github.repository }}"
-
-          # 1. Get current commit and tree
-          COMMIT_SHA=$(gh api "repos/$REPO/git/refs/heads/$BRANCH" --jq '.object.sha')
-          TREE_SHA=$(gh api "repos/$REPO/git/commits/$COMMIT_SHA" --jq '.tree.sha')
-
-          # 2. Get full tree and filter out changeset .md files (keep README.md)
-          TREE=$(gh api "repos/$REPO/git/trees/$TREE_SHA?recursive=1" --jq '.tree')
-          NEW_TREE=$(echo "$TREE" | jq '[.[] | select(
-            (.path | startswith(".changeset/") and endswith(".md") and (. != ".changeset/README.md")) | not
-          ) | {path, mode, type, sha}]')
-
-          # 3. Check if anything was filtered
-          if [ "$(echo "$TREE" | jq length)" = "$(echo "$NEW_TREE" | jq length)" ]; then
-            echo "No changeset files to delete"
-            exit 0
-          fi
-
-          echo "Removing changeset files from tree"
-
-          # 4. Create new tree, commit, and update ref
-          NEW_TREE_SHA=$(printf '{"tree": %s}' "$NEW_TREE" | gh api "repos/$REPO/git/trees" -X POST --input - --jq '.sha')
-          NEW_COMMIT_SHA=$(gh api "repos/$REPO/git/commits" -X POST \
-            -f message="chore: delete consumed changesets" \
-            -f tree="$NEW_TREE_SHA" \
-            -f "parents[]=$COMMIT_SHA" --jq '.sha')
-          gh api "repos/$REPO/git/refs/heads/$BRANCH" -X PATCH -f sha="$NEW_COMMIT_SHA"
-
-          echo "Done - commit $NEW_COMMIT_SHA"
+          github-token: ${{ steps.github-app-token.outputs.token }}
+          version-script: nix develop --command bun run version
+          commit-message: 'chore: version packages'
+          pr-title: 'chore: version packages'
 
       - name: Get release version
-        if: steps.changesets.outputs.hasChangesets == 'false'
+        if: steps.changesets.outputs.has-changesets == 'false'
         id: version
         run: |
           VERSION=$(jq -r '.version' packages/deep-heating/package.json)
           echo "version=$VERSION" >> $GITHUB_OUTPUT
           echo "Released version: $VERSION"
     outputs:
-      should_build_docker: ${{ steps.changesets.outputs.hasChangesets == 'false' }}
+      should_build_docker: ${{ steps.changesets.outputs.has-changesets == 'false' }}
       version: ${{ steps.version.outputs.version }}
 
   docker:
