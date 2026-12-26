@@ -567,9 +567,9 @@
     url = "https://registry.npmjs.org/@sveltejs/load-config/-/load-config-0.2.4.tgz";
     hash = "sha512-7DhNT+Yc8xTaWsMpTRokkpr1WBuI/LGK2EI+s5m2f/5YkfP2IhRP6e6fzf3Q5CeuwFmBD64rNWxPPVdtCpcybQ==";
   };
-  "@sveltejs/vite-plugin-svelte@7.3.3" = fetchurl {
-    url = "https://registry.npmjs.org/@sveltejs/vite-plugin-svelte/-/vite-plugin-svelte-7.3.3.tgz";
-    hash = "sha512-DRlbdAR4JPByiz+9MIUCS101Mx5xLHRAdj85qc0QJurwjsaS+0wt+pyDPqi7iN957mo+LqVqgKeN/F9iv7vqeQ==";
+  "@sveltejs/vite-plugin-svelte@7.4.0" = fetchurl {
+    url = "https://registry.npmjs.org/@sveltejs/vite-plugin-svelte/-/vite-plugin-svelte-7.4.0.tgz";
+    hash = "sha512-axdrLTE4UTT2j7DNJpinwn/ltwKsnwCd+16Bpk1QDrECqbnijL9PBxe4yBduXldJ8PmToGsp1lne+7gFMI+O8g==";
   };
   "@tailwindcss/node@4.3.5" = fetchurl {
     url = "https://registry.npmjs.org/@tailwindcss/node/-/node-4.3.5.tgz";
