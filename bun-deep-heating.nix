@@ -551,13 +551,13 @@
     url = "https://registry.npmjs.org/@sveltejs/acorn-typescript/-/acorn-typescript-1.0.13.tgz";
     hash = "sha512-wgKggnhZVL9Bfx1OaKKTrYY9BFRk6C8UAkQNUcIv1+llzYrIqy+RZm5HPKzn0NpEBvTVhTqB4kQyllZywsRBRQ==";
   };
-  "@sveltejs/adapter-node@6.0.7" = fetchurl {
-    url = "https://registry.npmjs.org/@sveltejs/adapter-node/-/adapter-node-6.0.7.tgz";
-    hash = "sha512-T4E5aqsTuo8905fydzwBGODbJeecSYprdXee0/zJiYtOWj8FVBQCa1urn6qnK9vvBQrsMofZD76Q6d6GUmLKAg==";
+  "@sveltejs/adapter-node@6.0.8" = fetchurl {
+    url = "https://registry.npmjs.org/@sveltejs/adapter-node/-/adapter-node-6.0.8.tgz";
+    hash = "sha512-Z4FIa1X1vVRFb20YmhkAcoPVKnDa0JJ8vbRn8izAsqjGjTN7kw8eYR5Fd7Lv1GMVbxLGqu8C/+GGcYDFqxMaMg==";
   };
-  "@sveltejs/adapter-server@0.2.0" = fetchurl {
-    url = "https://registry.npmjs.org/@sveltejs/adapter-server/-/adapter-server-0.2.0.tgz";
-    hash = "sha512-ybwc7XrrTL5adVYQPoK5y/xiR3MNeRq5koAWfW+yPyi5fPzCFJ/kNDWWgp6JBACB8MV2ET6DhB97q7MMlEL+2A==";
+  "@sveltejs/adapter-server@0.2.1" = fetchurl {
+    url = "https://registry.npmjs.org/@sveltejs/adapter-server/-/adapter-server-0.2.1.tgz";
+    hash = "sha512-tbn46NUQ7Dpnr8HrXHwu1+vg/1U7dNqbfqVVwrM1yNaX+wJ/VaIlXUpHSfnwIAuPN3snAOmx3vd3A+5QkM6EPQ==";
   };
   "@sveltejs/kit@3.5.3" = fetchurl {
     url = "https://registry.npmjs.org/@sveltejs/kit/-/kit-3.5.3.tgz";
