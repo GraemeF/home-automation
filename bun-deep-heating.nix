@@ -1644,9 +1644,9 @@
     url = "https://registry.npmjs.org/supports-color/-/supports-color-7.2.0.tgz";
     hash = "sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw==";
   };
-  "svelte-check@4.8.1" = fetchurl {
-    url = "https://registry.npmjs.org/svelte-check/-/svelte-check-4.8.1.tgz";
-    hash = "sha512-+EYF9/vsTxIbJypB+1mFz1BU7hCPWphsk+Nl9Ox/x98I6lHvwIdeK6D0mNCUXl2U42BKIpycqvgLWVaMS7zOOg==";
+  "svelte-check@4.8.2" = fetchurl {
+    url = "https://registry.npmjs.org/svelte-check/-/svelte-check-4.8.2.tgz";
+    hash = "sha512-4r+Oc1KGMGNdlZxOADANFc53Mlqp0mMqo4JCpgAN512EQQ/5HeCZYJLKpFFOc+lBTkBWSJ/zTJ/PhdciMXM2ZQ==";
   };
   "svelte-eslint-parser@1.13.0" = fetchurl {
     url = "https://registry.npmjs.org/svelte-eslint-parser/-/svelte-eslint-parser-1.13.0.tgz";
