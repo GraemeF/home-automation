@@ -8,7 +8,9 @@ const config: KnipConfig = {
         // DevDeps used by workspace packages or tooling
         '@testing-library/svelte',
         '@tsconfig/svelte',
+        'daisyui',
         'prettier-plugin-svelte',
+        'tailwindcss',
       ],
     },
 
