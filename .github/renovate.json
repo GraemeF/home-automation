@@ -4,7 +4,7 @@
     ":semanticCommits",
     "helpers:pinGitHubActionDigests"
   ],
-  "prConcurrentLimit": 1,
+  "prConcurrentLimit": 2,
   "minimumReleaseAge": "5 days",
   "nix": {
     "enabled": true,
