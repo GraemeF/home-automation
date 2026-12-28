@@ -10,7 +10,7 @@
       "devDependencies": {
         "@changesets/changelog-github": "2.0.1",
         "@changesets/cli": "3.2.0",
-        "@codeforbreakfast/bun-test-effect": "0.4.1",
+        "@codeforbreakfast/bun-test-effect": "0.4.2",
         "@codeforbreakfast/eslint-effect": "0.8.6",
         "@effect/language-service": "0.87.5",
         "@tailwindcss/vite": "4.3.5",
@@ -200,7 +200,7 @@
 
     "@clack/prompts": ["@clack/prompts@1.9.0", "", { "dependencies": { "@clack/core": "1.6.0", "fast-string-width": "^3.0.2", "fast-wrap-ansi": "^0.2.0", "sisteransi": "^2.0.0" } }, "sha512-tEj8X2No2A1c9NDnZECxiiJ8TP3vmFlN9tLlLeSaMqVW4tUmVG2R4qpv/eP4zymWxnymYLkLcIYVV0VcWj3RCQ=="],
 
-    "@codeforbreakfast/bun-test-effect": ["@codeforbreakfast/bun-test-effect@0.4.1", "", { "peerDependencies": { "effect": ">=3.0.0" } }, "sha512-/+og3ocFNlVK/q3ECnXdmENjh1LjY98qhBSjrD3iTnM0CDhE94usnjg1A8b8TBUnHLzCl7mMuwF+kX3MSa/J3w=="],
+    "@codeforbreakfast/bun-test-effect": ["@codeforbreakfast/bun-test-effect@0.4.2", "", { "peerDependencies": { "effect": ">=3.0.0" } }, "sha512-5vfy+IDI7VaLlkernjprxjTTeoO2YilrYz2/SCNQdfV9gPoF2vpkvvpoPdbLTEkUhO/K1VwW8TD1dHwAUF0VbA=="],
 
     "@codeforbreakfast/eslint-effect": ["@codeforbreakfast/eslint-effect@0.8.6", "", { "peerDependencies": { "eslint": ">=8.40.0" } }, "sha512-t3kOa3XKq5VzHMTEaxhrRkSIr0Aptg7Gcm0rX4nboczfG3Y+jCkHYCNmk98TRZkDn6HR9Hw7TRxr4nwZYKOpLw=="],
 
