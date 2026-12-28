@@ -117,9 +117,9 @@
     url = "https://registry.npmjs.org/@clack/prompts/-/prompts-1.9.0.tgz";
     hash = "sha512-tEj8X2No2A1c9NDnZECxiiJ8TP3vmFlN9tLlLeSaMqVW4tUmVG2R4qpv/eP4zymWxnymYLkLcIYVV0VcWj3RCQ==";
   };
-  "@codeforbreakfast/bun-test-effect@0.4.1" = fetchurl {
-    url = "https://registry.npmjs.org/@codeforbreakfast/bun-test-effect/-/bun-test-effect-0.4.1.tgz";
-    hash = "sha512-/+og3ocFNlVK/q3ECnXdmENjh1LjY98qhBSjrD3iTnM0CDhE94usnjg1A8b8TBUnHLzCl7mMuwF+kX3MSa/J3w==";
+  "@codeforbreakfast/bun-test-effect@0.4.2" = fetchurl {
+    url = "https://registry.npmjs.org/@codeforbreakfast/bun-test-effect/-/bun-test-effect-0.4.2.tgz";
+    hash = "sha512-5vfy+IDI7VaLlkernjprxjTTeoO2YilrYz2/SCNQdfV9gPoF2vpkvvpoPdbLTEkUhO/K1VwW8TD1dHwAUF0VbA==";
   };
   "@codeforbreakfast/eslint-effect@0.8.6" = fetchurl {
     url = "https://registry.npmjs.org/@codeforbreakfast/eslint-effect/-/eslint-effect-0.8.6.tgz";
