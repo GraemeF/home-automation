@@ -11,7 +11,7 @@
   "dependencies": {
     "@home-automation/deep-heating-rx": "workspace:*",
     "@home-automation/deep-heating-types": "workspace:*",
-    "effect": "3.22.6",
+    "effect": "4.2.2",
     "rxjs": "7.8.2"
   }
 }
