@@ -79,7 +79,7 @@ jobs:
 
   build:
     needs: [validate-nix]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     if: github.head_ref != 'changeset-release/main'
     steps:
@@ -128,7 +128,7 @@ jobs:
           retention-days: 7
 
   update-snapshots:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     if: |
       github.head_ref != 'changeset-release/main' &&
