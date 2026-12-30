@@ -903,10 +903,6 @@
     url = "https://registry.npmjs.org/chokidar/-/chokidar-4.0.3.tgz";
     hash = "sha512-Qgzu8kfBvo+cA4962jnP1KkS6Dop5NS6g7R5LFYJr4b8Ub94PPQXUksCw9PvXoeXPRRddRNC5C1JQUR2SMGtnA==";
   };
-  "chokidar@6.0.1" = fetchurl {
-    url = "https://registry.npmjs.org/chokidar/-/chokidar-6.0.1.tgz";
-    hash = "sha512-DdCUGv60+pqzfkIoaZhg1n+tbyRB7BpSoBgcTX0d+rIVjrOqOC0VjBjkqMN207DzuCyzSpKOS4rqNCTS7VMCpA==";
-  };
   "clickable-path@0.1.1" = fetchurl {
     url = "https://registry.npmjs.org/clickable-path/-/clickable-path-0.1.1.tgz";
     hash = "sha512-ROn/mdV2pR8WFdpJjFDCSouLRg9myf95xacO1iy8G/AVO/x5y124pjF3EaoWrTBRWC3vh0DPqa/MhKyx3mMeKg==";
@@ -1516,10 +1512,6 @@
     url = "https://registry.npmjs.org/readdirp/-/readdirp-4.1.2.tgz";
     hash = "sha512-GDhwkLfywWL2s6vEjyhri+eXmfH6j1L7JE27WhqLeYzoh/A3DBaYGEj2H/HFZCn/kMfim73FXxEJTw06WtxQwg==";
   };
-  "readdirp@5.1.1" = fetchurl {
-    url = "https://registry.npmjs.org/readdirp/-/readdirp-5.1.1.tgz";
-    hash = "sha512-Kko+Y5XQ6fM+Ce3dq3m9YGxnacYZYl9cA1wZjaF3Vbry2L3i1qVg8+CAgNPsXRArPMUMCaOR7oa9Nqntc43JKA==";
-  };
   "resolve-pkg-maps@1.0.0" = fetchurl {
     url = "https://registry.npmjs.org/resolve-pkg-maps/-/resolve-pkg-maps-1.0.0.tgz";
     hash = "sha512-seS2Tj26TBVOC2NIc2rOe2y2ZO7efxITtLZcGSOnHHNOQ7CkiUBfw0Iw2ck6xkIhPwLhKNLS8BO+hEpngQlqzw==";
@@ -1676,9 +1668,9 @@
     url = "https://registry.npmjs.org/uuid/-/uuid-11.1.1.tgz";
     hash = "sha512-vIYxrBCC/N/K+Js3qSN88go7kIfNPssr/hHCesKCQNAjmgvYS2oqr69kIufEG+O4+PfezOH4EbIeHCfFov8ZgQ==";
   };
-  "vite-plugin-checker@1.1.0" = fetchurl {
-    url = "https://registry.npmjs.org/vite-plugin-checker/-/vite-plugin-checker-1.1.0.tgz";
-    hash = "sha512-div6bd92uVpoTNUm3WYqlFQnc9MvAX8urim8VYjk14+15wzsefxs3DFO1S2WTlF1Gtg+4IWkfcsbyhqarQsusQ==";
+  "vite-plugin-checker@1.2.0" = fetchurl {
+    url = "https://registry.npmjs.org/vite-plugin-checker/-/vite-plugin-checker-1.2.0.tgz";
+    hash = "sha512-zrdJysXIgvGSOCIPqkrLuTPkj+CbL4pa6xbQG7uwctmr6A1QX5dwWOvJKbs0oghXDtUhGHkk+AVH3Kr5ic3wRg==";
   };
   "vite@8.4.6" = fetchurl {
     url = "https://registry.npmjs.org/vite/-/vite-8.4.6.tgz";
