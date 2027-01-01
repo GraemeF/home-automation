@@ -1248,9 +1248,9 @@
     url = "https://registry.npmjs.org/keyv/-/keyv-5.6.0.tgz";
     hash = "sha512-CYDD3SOtsHtyXeEORYRx2qBtpDJFjRTGXUtmNEMGyzYOKj1TE3tycdlho7kA1Ufx9OYWZzg52QFBGALTirzDSw==";
   };
-  "knip@6.58.0" = fetchurl {
-    url = "https://registry.npmjs.org/knip/-/knip-6.58.0.tgz";
-    hash = "sha512-8nsR2coSp3AS4uFclRFVX5DOAS3Fi9SFhPUj3ztW2M+xKzfVP7xXqx9drWlcOFj9hLACQt6rhVtmcjCiiGIHpg==";
+  "knip@6.59.0" = fetchurl {
+    url = "https://registry.npmjs.org/knip/-/knip-6.59.0.tgz";
+    hash = "sha512-go++yOJs8hIFiCAz/XqazSyreUFOhv/daDOVhSqv6eL3P0ZI6iSHqRq7NneMVmuflP3HnZoOlCGoR++1ZzE9qw==";
   };
   "known-css-properties@0.37.0" = fetchurl {
     url = "https://registry.npmjs.org/known-css-properties/-/known-css-properties-0.37.0.tgz";
