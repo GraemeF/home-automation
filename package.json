@@ -36,8 +36,8 @@
     "@types/debug": "4.1.13",
     "@types/luxon": "3.7.6",
     "@types/node": "26.6.12",
-    "@typescript-eslint/eslint-plugin": "8.77.0",
-    "@typescript-eslint/parser": "8.77.0",
+    "@typescript-eslint/eslint-plugin": "8.78.0",
+    "@typescript-eslint/parser": "8.78.0",
     "bun-types": "1.5.0",
     "daisyui": "5.8.3",
     "eslint": "10.17.0",
@@ -58,7 +58,7 @@
     "tailwindcss": "4.3.5",
     "turbo": "2.11.17",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.77.0",
+    "typescript-eslint": "8.78.0",
     "vite-plugin-checker": "1.2.0"
   },
   "dependencies": {
