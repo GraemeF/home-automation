@@ -4,6 +4,7 @@
 
   "compilerOptions": {
     "moduleResolution": "bundler",
+    "types": ["$app/types", "bun-types"],
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     /**
