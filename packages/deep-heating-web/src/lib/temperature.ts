@@ -28,7 +28,10 @@ const getTemperatureFromRoom = (room: {
 }) =>
   pipe(
     room.temperature,
-    Option.getOrElse(() => VeryHot),
+    Option.match({
+      onSome: ({ temperature }) => temperature,
+      onNone: () => VeryHot,
+    }),
   );
 
 export const compareByRoomTemperature = (

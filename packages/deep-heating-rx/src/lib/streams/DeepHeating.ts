@@ -141,12 +141,9 @@ export function createDeepHeating(
   roomAdjustmentCommands$: Observable<RoomAdjustment>,
   heatingSystem: HeatingSystemStreams,
 ): DeepHeating {
-  const trvControlStateSubject: Subject<TrvControlState> =
-    new Subject<TrvControlState>();
-  const trvStatusSubject: Subject<ClimateEntityStatus> =
-    new Subject<ClimateEntityStatus>();
-  const heatingStatusSubject: Subject<HeatingStatus> =
-    new Subject<HeatingStatus>();
+  const trvControlStateSubject = new Subject<TrvControlState>();
+  const trvStatusSubject = new Subject<ClimateEntityStatus>();
+  const heatingStatusSubject = new Subject<HeatingStatus>();
 
   const publishTrvControlState = (newState: TrvControlState): void => {
     trvControlStateSubject.next(newState);
